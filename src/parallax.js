@@ -1,56 +1,65 @@
 (() => {
-  const scene = document.querySelector(".scene");
-  const layers = [...document.querySelectorAll("[data-depth]")];
+  const scene = document.querySelector(".parallax-scene");
+  const layers = [...document.querySelectorAll(".scene-layer[data-depth]")];
   if (!scene || !layers.length) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-  let frame = 0;
+  const mobile = window.matchMedia("(max-width: 760px)").matches;
+  const state = { pointerX: 0, pointerY: 0, scroll: 0, currentX: 0, currentY: 0, currentScroll: 0 };
+  let raf = 0;
 
-  const setTarget = (x, y) => {
-    targetX = x;
-    targetY = y;
-    if (!frame && !reduceMotion) frame = requestAnimationFrame(render);
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const requestRender = () => {
+    if (!raf && !reduceMotion) raf = requestAnimationFrame(render);
   };
 
   function render() {
-    const ease = 0.075;
-    currentX += (targetX - currentX) * ease;
-    currentY += (targetY - currentY) * ease;
-    layers.forEach((layer) => {
-      const depth = Number(layer.dataset.depth || 0);
-      const x = currentX * depth * 34;
-      const y = currentY * depth * 25;
-      const scale = layer.classList.contains("sky") ? 1.08 : 1;
-      layer.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0) scale(${scale})`;
-    });
-    if (Math.abs(targetX-currentX) > .001 || Math.abs(targetY-currentY) > .001) {
-      frame = requestAnimationFrame(render);
-    } else frame = 0;
+    const smoothing = 0.085;
+    state.currentX += (state.pointerX - state.currentX) * smoothing;
+    state.currentY += (state.pointerY - state.currentY) * smoothing;
+    state.currentScroll += (state.scroll - state.currentScroll) * 0.09;
+
+    for (const layer of layers) {
+      const depth = Number(layer.dataset.depth) || 0;
+      const x = state.currentX * depth * (mobile ? 17 : 27);
+      const pointerY = state.currentY * depth * (mobile ? 12 : 19);
+      const scrollY = state.currentScroll * depth * (mobile ? -32 : -46);
+      const baseScale = layer.classList.contains("sky") ? 1.08 : 1;
+      layer.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${(pointerY + scrollY).toFixed(2)}px), 0) scale(${baseScale})`;
+    }
+
+    const moving = Math.abs(state.pointerX-state.currentX) > .015 ||
+      Math.abs(state.pointerY-state.currentY) > .015 ||
+      Math.abs(state.scroll-state.currentScroll) > .001;
+    if (moving) raf = requestAnimationFrame(render);
+    else raf = 0;
   }
 
-  const onPointer = (event) => {
+  function updatePointer(event) {
     const rect = scene.getBoundingClientRect();
-    setTarget(((event.clientX - rect.left) / rect.width - .5) * 2,
-      ((event.clientY - rect.top) / rect.height - .5) * 2);
-  };
-  scene.addEventListener("pointermove", onPointer, { passive: true });
-  scene.addEventListener("pointerleave", () => setTarget(0, 0), { passive: true });
+    state.pointerX = clamp(((event.clientX - rect.left) / rect.width - .5) * 2, -1, 1);
+    state.pointerY = clamp(((event.clientY - rect.top) / rect.height - .5) * 2, -1, 1);
+    requestRender();
+  }
+  function resetPointer() {
+    state.pointerX = 0;
+    state.pointerY = 0;
+    requestRender();
+  }
+  function updateScroll() {
+    const distance = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    state.scroll = clamp(window.scrollY / distance, 0, 1);
+    requestRender();
+  }
 
-  // Gentle scroll response. It is clamped to keep the artwork inside the frame.
-  let scrollFrame = 0;
-  const onScroll = () => {
-    if (scrollFrame || reduceMotion) return;
-    scrollFrame = requestAnimationFrame(() => {
-      const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, scene.offsetHeight)));
-      layers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth || 0);
-        const y = progress * depth * -42;
-        layer.style.setProperty("--scroll-y", `${y}px`);
-      });
-      scrollFrame = 0;
-    });
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  if (reduceMotion) scene.classList.add("reduced-motion");
+  scene.addEventListener("pointermove", updatePointer, { passive: true });
+  scene.addEventListener("pointerleave", resetPointer, { passive: true });
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", updateScroll, { passive: true });
+  updateScroll();
+
+  if (reduceMotion) {
+    scene.classList.add("motion-reduced");
+    layers.forEach((layer) => { layer.style.transform = "translate3d(-50%, -50%, 0)"; });
+  }
 })();
