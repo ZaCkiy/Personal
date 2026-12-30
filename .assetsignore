@@ -1,0 +1,8 @@
+/.git
+/.github
+/docs
+/README.md
+/assets/README.md
+/wrangler.toml
+/.assetsignore
+/src/worker.js
