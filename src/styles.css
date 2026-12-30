@@ -1,61 +1,31 @@
-:root {
-  color-scheme: dark;
-  --scene-height: 100svh;
-  --scene-width: 100vw;
-}
+:root { color-scheme: dark; --sky: #081747; }
 * { box-sizing: border-box; }
-html, body { margin: 0; width: 100%; min-height: 100%; background: #081344; overflow-x: hidden; }
-body { min-height: 100svh; }
-.scene {
-  position: relative;
-  width: 100%;
-  height: max(100svh, 680px);
-  min-height: 100svh;
-  overflow: clip;
-  isolation: isolate;
-  perspective: 1200px;
-  background: #101b61;
+html, body { margin: 0; width: 100%; min-height: 100%; background: var(--sky); overflow-x: hidden; }
+body { min-height: 180svh; }
+.parallax-scene {
+  position: sticky; top: 0; width: 100%; height: 100svh; min-height: 560px;
+  overflow: hidden; isolation: isolate; background: var(--sky);
 }
-.layer {
-  position: absolute;
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transform: translate3d(-50%, -50%, 0);
-  will-change: transform;
-  pointer-events: none;
-  user-select: none;
+.scene-layer {
+  position: absolute; display: block; left: 50%; top: 50%; height: auto;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+  will-change: transform; transform: translate3d(-50%,-50%,0);
 }
 .sky {
-  z-index: 0;
-  background: #101b61 url("../assets/sky.webp") center center / cover no-repeat;
-  transform: translate3d(-50%, -50%, 0) scale(1.08);
+  z-index: 0; width: 100%; height: 100%;
+  background: #101c5d url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg") center center / cover no-repeat;
+  transform: translate3d(-50%,-50%,0) scale(1.06);
 }
-.clouds { z-index: 1; object-fit: cover; }
-.waterfall { z-index: 2; object-fit: contain; width: min(94vw, 1500px); height: auto; top: 54%; }
-.island { z-index: 3; object-fit: contain; width: min(96vw, 1600px); height: auto; top: 61%; }
-.house { z-index: 4; object-fit: contain; width: min(46vw, 720px); height: auto; top: 59%; left: 39%; }
-.atmosphere {
-  z-index: 5;
-  background: radial-gradient(ellipse at 50% 68%, transparent 28%, rgba(5, 10, 39, .12) 72%, rgba(4, 8, 34, .3) 100%);
-  mix-blend-mode: multiply;
+.clouds { z-index: 1; width: max(100vw, 1200px); max-width: none; top: 52%; }
+.waterfall { z-index: 2; width: min(96vw, 1500px); top: 56%; }
+.island { z-index: 3; width: min(96vw, 1540px); top: 61%; }
+.house { z-index: 4; width: min(43vw, 690px); left: 39%; top: 59%; }
+@media (max-width: 760px) {
+  body { min-height: 160svh; }
+  .parallax-scene { min-height: 520px; }
+  .clouds { width: 165vw; top: 52%; }
+  .waterfall { width: 130vw; left: 58%; top: 57%; }
+  .island { width: 150vw; left: 52%; top: 64%; }
+  .house { width: 66vw; left: 39%; top: 61%; }
 }
-.grain {
-  position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .08;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-}
-@media (max-width: 700px) {
-  .scene { height: 100svh; }
-  .layer { object-position: center; }
-  .clouds { width: 150%; max-width: none; }
-  .waterfall { width: 125vw; top: 56%; left: 57%; }
-  .island { width: 145vw; top: 64%; left: 52%; }
-  .house { width: 66vw; top: 61%; left: 39%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .layer { will-change: auto; }
-}
+@media (prefers-reduced-motion: reduce) { .scene-layer { will-change: auto; } }
