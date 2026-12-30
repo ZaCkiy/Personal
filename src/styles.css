@@ -1,79 +1,31 @@
-:root {
-  color-scheme: dark;
-  --sky: #07133f;
-  --parallax-x: 0px;
-  --parallax-y: 0px;
-}
+:root { color-scheme: dark; --sky: #081747; }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; min-height: 100%; background: var(--sky); overflow-x: hidden; }
 body { min-height: 180svh; }
 .parallax-scene {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100svh;
-  min-height: 560px;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--sky);
+  position: sticky; top: 0; width: 100%; height: 100svh; min-height: 560px;
+  overflow: hidden; isolation: isolate; background: var(--sky);
 }
 .scene-layer {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  will-change: transform;
-  transform: translate3d(-50%, -50%, 0);
+  position: absolute; display: block; left: 50%; top: 50%; height: auto;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+  will-change: transform; transform: translate3d(-50%,-50%,0);
 }
 .sky {
-  z-index: 0;
-  left: 50%; top: 50%;
-  width: 100%; height: 100%;
-  background: #101c5d url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.png") center center / cover no-repeat;
-  transform: translate3d(-50%, -50%, 0) scale(1.08);
+  z-index: 0; width: 100%; height: 100%;
+  background: #101c5d url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg") center center / cover no-repeat;
+  transform: translate3d(-50%,-50%,0) scale(1.06);
 }
-.clouds {
-  z-index: 1;
-  left: 50%; top: 53%;
-  width: max(100vw, 1200px);
-  height: auto;
-  max-width: none;
-}
-.waterfall {
-  z-index: 2;
-  left: 50%; top: 55%;
-  width: min(92vw, 1450px);
-  height: auto;
-}
-.island {
-  z-index: 3;
-  left: 50%; top: 62%;
-  width: min(96vw, 1540px);
-  height: auto;
-}
-.house {
-  z-index: 4;
-  left: 39%; top: 59%;
-  width: min(43vw, 690px);
-  height: auto;
-}
-.parallax-scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 58%, transparent 40%, rgba(4, 9, 35, .22) 100%);
-}
+.clouds { z-index: 1; width: max(100vw, 1200px); max-width: none; top: 52%; }
+.waterfall { z-index: 2; width: min(96vw, 1500px); top: 56%; }
+.island { z-index: 3; width: min(96vw, 1540px); top: 61%; }
+.house { z-index: 4; width: min(43vw, 690px); left: 39%; top: 59%; }
 @media (max-width: 760px) {
   body { min-height: 160svh; }
   .parallax-scene { min-height: 520px; }
   .clouds { width: 165vw; top: 52%; }
-  .waterfall { width: 130vw; left: 59%; top: 57%; }
-  .island { width: 150vw; left: 52%; top: 65%; }
-  .house { width: 67vw; left: 39%; top: 61%; }
+  .waterfall { width: 130vw; left: 58%; top: 57%; }
+  .island { width: 150vw; left: 52%; top: 64%; }
+  .house { width: 66vw; left: 39%; top: 61%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene-layer { will-change: auto; }
-}
+@media (prefers-reduced-motion: reduce) { .scene-layer { will-change: auto; } }
