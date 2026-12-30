@@ -10,47 +10,63 @@ const ASSETS = new Map([
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", "image/png"]]
 ]);
 
+const CACHE_SECONDS = 3600;
+const UPSTREAM_BASE = "https://raw.githubusercontent.com/ZaCkiy/Personal/main/";
+
 export default {
   async fetch(request) {
     if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" }
+      });
     }
 
     let path;
     try {
-      path = decodeURIComponent(new URL(request.url).pathname);
+      const url = new URL(request.url);
+      path = decodeURIComponent(url.pathname);
     } catch {
-      return new Response("Bad Request", { status: 400 });
+      return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
     }
 
     const asset = ASSETS.get(path);
-    if (!asset) return new Response("Not Found", { status: 404 });
+    if (!asset) return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
     const [filePath, contentType] = asset;
-    const upstream = new URL(
-      "https://raw.githubusercontent.com/ZaCkiy/Personal/main/" +
-      filePath.split("/").map(encodeURIComponent).join("/")
-    );
+    const upstreamUrl = new URL(filePath.split("/").map(encodeURIComponent).join("/"), UPSTREAM_BASE);
 
-    const response = await fetch(upstream, {
-      cf: { cacheEverything: true, cacheTtl: 3600 }
-    });
+    try {
+      const upstream = await fetch(upstreamUrl, {
+        method: "GET",
+        headers: request.headers.has("If-None-Match")
+          ? { "If-None-Match": request.headers.get("If-None-Match") }
+          : undefined,
+        cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS }
+      });
 
-    if (!response.ok) {
+      if (!upstream.ok) {
+        return new Response("Asset unavailable", {
+          status: 502,
+          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+        });
+      }
+
+      const headers = new Headers(upstream.headers);
+      headers.set("Content-Type", contentType);
+      headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Cross-Origin-Resource-Policy", "same-origin");
+
+      return new Response(request.method === "HEAD" ? null : upstream.body, {
+        status: upstream.status,
+        headers
+      });
+    } catch {
       return new Response("Asset unavailable", {
         status: 502,
         headers: { "Cache-Control": "no-store" }
       });
     }
-
-    const headers = new Headers(response.headers);
-    headers.set("Content-Type", contentType);
-    headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
-    headers.set("X-Content-Type-Options", "nosniff");
-
-    return new Response(request.method === "HEAD" ? null : response.body, {
-      status: 200,
-      headers
-    });
   }
 };
