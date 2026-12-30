@@ -73,7 +73,7 @@ body { overscroll-behavior-x: none; }
 .waterfall {
   z-index: 3;
   left: 46.43%;
-  top: 22.75%;
+  top: 25.25%;
   width: 35.94%;
   height: auto;
   object-fit: contain;
@@ -82,7 +82,7 @@ body { overscroll-behavior-x: none; }
 .house {
   z-index: 4;
   left: 29.46%;
-  top: 31.48%;
+  top: 34.00%;
   width: 22.47%;
   height: auto;
   object-fit: contain;
