@@ -3,6 +3,7 @@ const ASSETS = new Map([
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/src/styles.css", ["src/styles.css", "text/css; charset=utf-8"]],
   ["/src/parallax.js", ["src/parallax.js", "application/javascript; charset=utf-8"]],
+  ["/src/worker.js", ["src/worker.js", "application/javascript; charset=utf-8"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", "image/jpeg"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.png", "image/png"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", "image/png"]],
@@ -24,8 +25,7 @@ export default {
 
     let path;
     try {
-      const url = new URL(request.url);
-      path = decodeURIComponent(url.pathname);
+      path = decodeURIComponent(new URL(request.url).pathname);
     } catch {
       return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
     }
@@ -39,9 +39,6 @@ export default {
     try {
       const upstream = await fetch(upstreamUrl, {
         method: "GET",
-        headers: request.headers.has("If-None-Match")
-          ? { "If-None-Match": request.headers.get("If-None-Match") }
-          : undefined,
         cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS }
       });
 
