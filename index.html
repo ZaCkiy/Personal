@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081344">
+  <title>Personal</title>
+  <link rel="preload" href="./assets/sky.webp" as="image">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <main class="scene" aria-label="Floating island night scene">
+    <div class="layer sky" data-depth="0.08"></div>
+    <img class="layer clouds" src="./assets/clouds.webp" data-depth="0.16" alt="" draggable="false">
+    <img class="layer waterfall" src="./assets/waterfall.webp" data-depth="0.29" alt="" draggable="false">
+    <img class="layer island" src="./assets/island.webp" data-depth="0.42" alt="" draggable="false">
+    <img class="layer house" src="./assets/house.webp" data-depth="0.56" alt="" draggable="false">
+    <div class="layer atmosphere" data-depth="0.7" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </main>
+  <script src="./src/parallax.js" defer></script>
+</body>
+</html>
