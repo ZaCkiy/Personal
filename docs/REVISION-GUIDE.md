@@ -1,23 +1,44 @@
 # Revision guide
 
-The scene is intentionally split into independent image layers. Keep transparent margins and do not crop the source canvases unless all layer positions are adjusted together.
+The hero is a five-layer 16:9 parallax scene. Keep original image canvases and transparent margins intact. All placement values are percentages relative to `.parallax-stage`.
 
-## Adjusting the composition
+## Layer order and speed
 
-Edit `src/styles.css`:
-- `.waterfall`: width, top, left
-- `.island`: width, top, left
-- `.house`: width, top, left
-- `.clouds`: scale and object-position
+| Layer | z-index | Speed |
+|---|---:|---:|
+| Sky | 1 | +0.06 |
+| Clouds | 2 | +0.11 |
+| Cliff / waterfall | 3 | -0.03 |
+| House | 4 | -0.05 |
+| Floating island | 5 | -0.08 |
 
-## Adjusting parallax strength
+Positive speeds move down while scrolling. Negative speeds move up. Movement is calculated from the rendered stage height, not fixed pixels.
 
-Edit `src/parallax.js`:
-- Pointer horizontal strength: `34`
-- Pointer vertical strength: `25`
-- Scroll movement: `42`
-- Smoothing: `0.075` (smaller is softer, larger is faster)
+## Layer placement
 
-## How to request a revision
+| Layer | left | top | width | height | fit |
+|---|---:|---:|---:|---:|---|
+| Sky | 0% | -6% | 100% | 114% | cover |
+| Clouds | -2% | -4% | 104% | 112% | cover |
+| Waterfall | 46.43% | 22.75% | 35.94% | auto | contain |
+| House | 29.46% | 31.48% | 22.47% | auto | contain |
+| Floating island | 0% | 0% | 100% | 100% | contain |
 
-Send a screenshot and describe the exact mismatch, for example: “house 8% smaller”, “waterfall 30px to the right”, or “parallax feels too strong”. Mention desktop or mobile. Change one group at a time so the layers remain aligned.
+## Structure
+
+- `.parallax-track`: 260vh scroll runway.
+- `.sticky-viewport`: sticky full-viewport scene.
+- `.parallax-stage`: centered 16:9 coordinate stage.
+- `.layer`: absolutely positioned images, percentages refer to the stage.
+
+## Editing
+
+Adjust the percentage values and `object-fit` in `src/styles.css`. Adjust speeds in the `layerSpeeds` map in `src/parallax.js`. Do not replace stage-height normalization with fixed-pixel scroll distances. `prefers-reduced-motion` must keep the scene static.
+
+## Asset mapping
+
+- Sky: `Gemini_Generated_Image_37e8dca79b650bb1.jpeg`
+- Clouds: `Gemini_Generated_Image_37e8dca79b650bb1.png`
+- Waterfall / cliff: `Gemini_Generated_Image_37e8dca79b650bb1 (3).png`
+- House: `Gemini_Generated_Image_37e8dca79b650bb1 (1).png`
+- Floating island: `Gemini_Generated_Image_37e8dca79b650bb1 (2).png`

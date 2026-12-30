@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --sky: #101c5d;
-  --scene-height: 100svh;
+  --stage-ratio: 16 / 9;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -12,69 +12,94 @@ html, body {
   overflow-x: clip;
 }
 html { scrollbar-color: #5264a6 #081747; }
-body {
-  min-height: 240svh;
-  overscroll-behavior-x: none;
-}
-.parallax-scene {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: var(--scene-height);
-  min-height: 420px;
-  overflow: hidden;
-  isolation: isolate;
+body { overscroll-behavior-x: none; }
+
+.parallax-track {
+  position: relative;
+  height: 260vh;
+  min-height: 1500px;
   background: var(--sky);
 }
-.scene-layer {
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--sky);
+}
+.parallax-stage {
+  position: relative;
+  width: min(100vw, 177.7778vh);
+  width: min(100vw, 177.7778svh);
+  aspect-ratio: var(--stage-ratio);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+}
+.layer {
   position: absolute;
   display: block;
-  height: auto;
   max-width: none;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
+
+/* 1. Sky: +0.06, full-stage bleed protects the top and bottom edges. */
 .sky {
-  z-index: 0;
-  left: 50%;
-  top: 50%;
+  z-index: 1;
+  left: 0%;
+  top: -6%;
   width: 100%;
-  height: 100%;
+  height: 114%;
   background: var(--sky) url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg") center center / cover no-repeat;
 }
+/* 2. Clouds: +0.11, transparent image with wider horizontal and vertical bleed. */
 .clouds {
-  z-index: 1;
-  left: 50%;
-  top: 53%;
-  width: max(116vw, 1500px);
-}
-.waterfall {
   z-index: 2;
-  left: 65%;
-  top: 52%;
-  width: min(54vw, 920px);
+  left: -2%;
+  top: -4%;
+  width: 104%;
+  height: 112%;
+  object-fit: cover;
 }
-.house {
+/* 3. Cliff / waterfall: -0.03, behind the island foreground. */
+.waterfall {
   z-index: 3;
-  left: 38%;
-  top: 56%;
-  width: min(30vw, 510px);
+  left: 46.43%;
+  top: 22.75%;
+  width: 35.94%;
+  height: auto;
+  object-fit: contain;
 }
-.island {
+/* 4. House: -0.05, behind the foreground island and grass. */
+.house {
   z-index: 4;
-  left: 50%;
-  top: 59%;
-  width: min(88vw, 1480px);
+  left: 29.46%;
+  top: 31.48%;
+  width: 22.47%;
+  height: auto;
+  object-fit: contain;
+}
+/* 5. Floating island: -0.08, full-stage foreground anchor. */
+.island {
+  z-index: 5;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 @media (max-width: 760px) {
-  body { min-height: 210svh; }
-  .clouds { width: 190vw; left: 50%; top: 53%; }
-  .waterfall { width: 94vw; left: 68%; top: 53%; }
-  .house { width: 55vw; left: 38%; top: 56%; }
-  .island { width: 148vw; left: 51%; top: 60%; }
+  .parallax-track { min-height: 1500px; }
+  .parallax-stage { width: min(100vw, 177.7778svh); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene-layer { transform: translate3d(-50%, -50%, 0) !important; }
+  .layer { transform: none !important; }
 }
