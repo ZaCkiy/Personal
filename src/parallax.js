@@ -1,78 +1,68 @@
 (() => {
-  const scene = document.querySelector(".parallax-scene");
-  const layers = [...document.querySelectorAll(".scene-layer[data-depth]")];
-  if (!scene || layers.length !== 5) return;
+  const track = document.querySelector(".parallax-track");
+  const stage = document.querySelector(".parallax-stage");
+  const layers = [...document.querySelectorAll(".layer[data-layer]")];
+  if (!track || !stage || layers.length !== 5) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mobileQuery = window.matchMedia("(max-width: 760px)");
-  const state = {
-    pointerX: 0, pointerY: 0,
-    targetX: 0, targetY: 0,
-    scrollProgress: 0, targetScrollProgress: 0
-  };
-  let raf = 0;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const layerSpeeds = Object.freeze({
+    sky: 0.06,
+    clouds: 0.11,
+    waterfall: -0.03,
+    house: -0.05,
+    island: -0.08
+  });
+  const state = { progress: 0, raf: 0 };
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const smoothstep = (value) => value * value * (3 - 2 * value);
 
-  function schedule() {
-    if (!raf && !reduceMotion) raf = requestAnimationFrame(render);
+  function paint() {
+    state.raf = 0;
+    const stageHeight = stage.clientHeight;
+    if (!stageHeight) return;
+
+    const availableTrack = Math.max(1, track.offsetHeight - window.innerHeight);
+    const rawProgress = -track.getBoundingClientRect().top / availableTrack;
+    state.progress = clamp(rawProgress, 0, 1);
+
+    for (const layer of layers) {
+      const name = layer.dataset.layer;
+      const speed = layerSpeeds[name];
+      if (typeof speed !== "number") continue;
+
+      // Travel is proportional to the actual 16:9 stage height, so browser
+      // zoom and viewport changes preserve the same composition and depth.
+      const deltaY = stageHeight * state.progress * speed;
+      layer.style.transform = `translate3d(0, ${deltaY.toFixed(2)}px, 0)`;
+    }
   }
 
-  function render() {
-    const mobile = mobileQuery.matches;
-    const pointerEase = 0.15;
-    const scrollEase = 0.12;
-
-    state.pointerX += (state.targetX - state.pointerX) * pointerEase;
-    state.pointerY += (state.targetY - state.pointerY) * pointerEase;
-    state.scrollProgress += (state.targetScrollProgress - state.scrollProgress) * scrollEase;
-
-    const scrollTravel = mobile ? 260 : 380;
-    const pointerTravelX = mobile ? 8 : 14;
-    const pointerTravelY = mobile ? 6 : 10;
-
-    layers.forEach((layer) => {
-      const depth = Number(layer.dataset.depth) || 0;
-      const x = state.pointerX * depth * pointerTravelX;
-      const pointerY = state.pointerY * depth * pointerTravelY;
-      const scrollY = -smoothstep(state.scrollProgress) * depth * scrollTravel;
-      layer.style.transform =
-        `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${(pointerY + scrollY).toFixed(2)}px), 0)`;
-    });
-
-    const stillMoving =
-      Math.abs(state.targetX - state.pointerX) > 0.001 ||
-      Math.abs(state.targetY - state.pointerY) > 0.001 ||
-      Math.abs(state.targetScrollProgress - state.scrollProgress) > 0.0005;
-
-    raf = stillMoving ? requestAnimationFrame(render) : 0;
+  function schedulePaint() {
+    if (prefersReducedMotion.matches) {
+      for (const layer of layers) layer.style.transform = "none";
+      return;
+    }
+    if (!state.raf) state.raf = window.requestAnimationFrame(paint);
   }
 
-  function updatePointer(event) {
-    const rect = scene.getBoundingClientRect();
-    state.targetX = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
-    state.targetY = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
-    schedule();
+  if (prefersReducedMotion.matches) {
+    for (const layer of layers) layer.style.transform = "none";
+    return;
   }
 
-  function resetPointer() {
-    state.targetX = 0;
-    state.targetY = 0;
-    schedule();
+  window.addEventListener("scroll", schedulePaint, { passive: true });
+  window.addEventListener("resize", schedulePaint, { passive: true });
+  window.addEventListener("orientationchange", schedulePaint, { passive: true });
+
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(schedulePaint);
+    observer.observe(stage);
+    observer.observe(track);
   }
 
-  function updateScroll() {
-    const runway = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    state.targetScrollProgress = clamp(window.scrollY / runway, 0, 1);
-    schedule();
+  if (typeof prefersReducedMotion.addEventListener === "function") {
+    prefersReducedMotion.addEventListener("change", schedulePaint);
   }
 
-  if (!reduceMotion) {
-    scene.addEventListener("pointermove", updatePointer, { passive: true });
-    scene.addEventListener("pointerleave", resetPointer, { passive: true });
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
-    updateScroll();
-  }
+  schedulePaint();
 })();
