@@ -5,37 +5,48 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobileQuery = window.matchMedia("(max-width: 760px)");
-  const state = { pointerX: 0, pointerY: 0, targetX: 0, targetY: 0, scroll: 0, targetScroll: 0 };
+  const state = {
+    pointerX: 0, pointerY: 0,
+    targetX: 0, targetY: 0,
+    scrollProgress: 0, targetScrollProgress: 0
+  };
   let raf = 0;
+
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const smoothstep = (value) => value * value * (3 - 2 * value);
 
   function schedule() {
     if (!raf && !reduceMotion) raf = requestAnimationFrame(render);
   }
 
   function render() {
-    const pointerEase = 0.18;
-    const scrollEase = 0.13;
+    const mobile = mobileQuery.matches;
+    const pointerEase = 0.15;
+    const scrollEase = 0.12;
+
     state.pointerX += (state.targetX - state.pointerX) * pointerEase;
     state.pointerY += (state.targetY - state.pointerY) * pointerEase;
-    state.scroll += (state.targetScroll - state.scroll) * scrollEase;
+    state.scrollProgress += (state.targetScrollProgress - state.scrollProgress) * scrollEase;
 
-    const mobile = mobileQuery.matches;
-    const scrollTravel = mobile ? 270 : 390;
-    const pointerTravel = mobile ? 8 : 14;
-    layers.forEach(layer => {
+    const scrollTravel = mobile ? 260 : 380;
+    const pointerTravelX = mobile ? 8 : 14;
+    const pointerTravelY = mobile ? 6 : 10;
+
+    layers.forEach((layer) => {
       const depth = Number(layer.dataset.depth) || 0;
-      const x = state.pointerX * depth * pointerTravel;
-      const pointerY = state.pointerY * depth * (mobile ? 6 : 10);
-      const scrollY = -state.scroll * depth * scrollTravel;
-      layer.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${(pointerY + scrollY).toFixed(2)}px), 0)`;
+      const x = state.pointerX * depth * pointerTravelX;
+      const pointerY = state.pointerY * depth * pointerTravelY;
+      const scrollY = -smoothstep(state.scrollProgress) * depth * scrollTravel;
+      layer.style.transform =
+        `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${(pointerY + scrollY).toFixed(2)}px), 0)`;
     });
 
-    const active =
+    const stillMoving =
       Math.abs(state.targetX - state.pointerX) > 0.001 ||
       Math.abs(state.targetY - state.pointerY) > 0.001 ||
-      Math.abs(state.targetScroll - state.scroll) > 0.0005;
-    raf = active ? requestAnimationFrame(render) : 0;
+      Math.abs(state.targetScrollProgress - state.scrollProgress) > 0.0005;
+
+    raf = stillMoving ? requestAnimationFrame(render) : 0;
   }
 
   function updatePointer(event) {
@@ -53,7 +64,7 @@
 
   function updateScroll() {
     const runway = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    state.targetScroll = clamp(window.scrollY / runway, 0, 1);
+    state.targetScrollProgress = clamp(window.scrollY / runway, 0, 1);
     schedule();
   }
 

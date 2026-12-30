@@ -13,7 +13,7 @@ html, body {
 }
 html { scrollbar-color: #5264a6 #081747; }
 body {
-  min-height: 260svh;
+  min-height: 240svh;
   overscroll-behavior-x: none;
 }
 .parallax-scene {
@@ -69,7 +69,7 @@ body {
   width: min(88vw, 1480px);
 }
 @media (max-width: 760px) {
-  body { min-height: 230svh; }
+  body { min-height: 210svh; }
   .clouds { width: 190vw; left: 50%; top: 53%; }
   .waterfall { width: 94vw; left: 68%; top: 53%; }
   .house { width: 55vw; left: 38%; top: 56%; }
