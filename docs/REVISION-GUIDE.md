@@ -33,7 +33,9 @@ Positive speeds move down while scrolling. Negative speeds move up. Movement is 
 
 ## Editing
 
-Adjust the percentage values and `object-fit` in `src/styles.css`. Adjust speeds in the `layerSpeeds` map in `src/parallax.js`. Do not replace stage-height normalization with fixed-pixel scroll distances. `prefers-reduced-motion` must keep the scene static.
+Adjust percentage positions and `object-fit` in `src/styles.css`. Adjust speed and additive scale in `src/parallax-config.js`. `scalePx: 600` adds 600 rendered CSS pixels to each layer's base width before the scale transform. Do not replace stage-height normalization with fixed-pixel scroll distances. `prefers-reduced-motion` must keep the scene static.
+
+On mobile, preserve the 16:9 coordinate stage and size it with `max(100vw, 177.7778svh)`. The viewport crops the landscape scene to fit instead of stretching the artwork into a portrait canvas.
 
 ## Asset mapping
 
