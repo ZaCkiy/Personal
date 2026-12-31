@@ -1,34 +1,43 @@
-import { PARALLAX_CONFIG } from "./parallax-config.js?v=five-layer-single-scale-20261231";
+import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=duplicate-guard-scale-100-20261231";
 
 (() => {
   const track = document.querySelector(".parallax-track");
   const viewport = document.querySelector(".sticky-viewport");
   const stage = document.querySelector(".parallax-stage");
   const layers = [...document.querySelectorAll(".layer[data-layer]")];
-  const configs = PARALLAX_CONFIG.layers;
-  const expectedNames = Object.keys(configs);
+
+  const configNames = PARALLAX_LAYER_ENTRIES.map(({ name }) => name);
+  const configDuplicates = configNames.filter((name, index) => configNames.indexOf(name) !== index);
+  const configs = new Map(PARALLAX_LAYER_ENTRIES.map((entry) => [entry.name, entry]));
   const foundNames = layers.map((layer) => layer.dataset.layer);
-  const missingNames = expectedNames.filter((name) => !foundNames.includes(name));
-  const unknownNames = foundNames.filter((name) => !Object.hasOwn(configs, name));
   const duplicateNames = foundNames.filter((name, index) => foundNames.indexOf(name) !== index);
+  const missingNames = configNames.filter((name) => !foundNames.includes(name));
+  const unknownNames = foundNames.filter((name) => !configs.has(name));
+  const invalidScaleNames = PARALLAX_LAYER_ENTRIES
+    .filter(({ scalePx }) => !Number.isFinite(scalePx) || scalePx < 0)
+    .map(({ name }) => name);
 
   if (
     !track ||
     !viewport ||
     !stage ||
+    configDuplicates.length ||
+    duplicateNames.length ||
     missingNames.length ||
     unknownNames.length ||
-    duplicateNames.length ||
-    layers.length !== expectedNames.length
+    invalidScaleNames.length ||
+    layers.length !== PARALLAX_LAYER_ENTRIES.length
   ) {
-    console.error("[parallax] Layer configuration mismatch", {
+    console.error("[parallax] Duplicate or mismatched layer registration", {
       hasTrack: Boolean(track),
       hasViewport: Boolean(viewport),
       hasStage: Boolean(stage),
+      configDuplicates,
+      duplicateNames,
       missingNames,
       unknownNames,
-      duplicateNames,
-      expectedLayerCount: expectedNames.length,
+      invalidScaleNames,
+      expectedLayerCount: PARALLAX_LAYER_ENTRIES.length,
       foundLayerCount: layers.length
     });
     return;
@@ -46,7 +55,7 @@ import { PARALLAX_CONFIG } from "./parallax-config.js?v=five-layer-single-scale-
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   function getScaleFactor(layer, config) {
-    if (!Number.isFinite(config.scalePx) || config.scalePx <= 0) return 1;
+    if (config.scalePx === 0) return 1;
     const baseWidth = layer.offsetWidth;
     if (!baseWidth) return 1;
     return (baseWidth + config.scalePx) / baseWidth;
@@ -62,13 +71,13 @@ import { PARALLAX_CONFIG } from "./parallax-config.js?v=five-layer-single-scale-
     state.progress = clamp(-track.getBoundingClientRect().top / availableTrack, 0, 1);
 
     for (const layer of layers) {
-      const config = configs[layer.dataset.layer];
+      const config = configs.get(layer.dataset.layer);
       const deltaY = prefersReducedMotion.matches
         ? 0
         : stageHeight * state.progress * config.speed;
       const scale = getScaleFactor(layer, config);
       layer.style.transform =
-        `translate3d(0, ${deltaY.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
+        `translate3d(0, ${deltaY.toFixed(2)}px, 0) scale(${scale.toFixed(6)})`;
     }
   }
 
