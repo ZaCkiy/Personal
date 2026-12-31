@@ -8,7 +8,15 @@
 html, body { margin: 0; width: 100%; min-height: 100%; background: var(--sky); overflow-x: clip; }
 html { scrollbar-color: #5264a6 #081747; }
 body { overscroll-behavior-x: none; }
-.parallax-track { position: relative; z-index: 1; height: 260vh; min-height: 1500px; background: var(--sky); }
+/* Keep the entire sticky scene above the following blue content sections. */
+.parallax-track {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  height: 260vh;
+  min-height: 1500px;
+  background: var(--sky);
+}
 .sticky-viewport {
   position: sticky;
   top: 0;
@@ -105,6 +113,10 @@ body { overscroll-behavior-x: none; }
     aspect-ratio: var(--stage-ratio);
     margin: 0;
   }
+  /* Recenter the three foreground cutouts inside the portrait crop. */
+  .waterfall { left: 43.43%; }
+  .house { left: 32.46%; }
+  .island { top: -1.25%; height: 101.25%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .layer { transition: none !important; }
