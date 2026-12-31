@@ -8,7 +8,15 @@
 html, body { margin: 0; width: 100%; min-height: 100%; background: var(--sky); overflow-x: clip; }
 html { scrollbar-color: #5264a6 #081747; }
 body { overscroll-behavior-x: none; }
-.parallax-track { position: relative; z-index: 1; height: 260vh; min-height: 1500px; background: var(--sky); }
+/* Keep the entire sticky scene above the following blue content sections. */
+.parallax-track {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  height: 260vh;
+  min-height: 1500px;
+  background: var(--sky);
+}
 .sticky-viewport {
   position: sticky;
   top: 0;
@@ -90,21 +98,10 @@ body { overscroll-behavior-x: none; }
   object-position: center top;
 }
 @media (max-width: 767px) {
-  .sticky-viewport {
-    align-items: center;
-    justify-content: center;
-    background-color: var(--sky);
-    background-image: url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg");
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-  .parallax-stage {
-    width: max(100vw, 177.7778svh);
-    height: auto;
-    aspect-ratio: var(--stage-ratio);
-    margin: 0;
-  }
+  /* Recenter the three foreground cutouts inside the portrait crop. */
+  .waterfall { left: 43.43%; }
+  .house { left: 32.46%; }
+  .island { top: -1.25%; height: 101.25%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .layer { transition: none !important; }
