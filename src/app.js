@@ -64,7 +64,7 @@
     const button = e.target.querySelector('button'), status = $('#status');
     button.disabled = true; button.textContent = 'Menyalin…';
     try {
-      await navigator.clipboard.writeText(`Halo Muzakiy, saya ${fields[0].value.trim()}.\\n\\n${fields[1].value.trim()}`);
+      await navigator.clipboard.writeText(`Halo Muzakiy, saya ${fields[0].value.trim()}.\n\n${fields[1].value.trim()}`);
       status.textContent = 'Pesan tersalin. Tempelkan di kanal pilihan Anda.';
     } catch {
       status.textContent = 'Gagal menyalin. Silakan salin pesan secara manual.';
@@ -173,6 +173,5 @@
     if (event.matches) stopEffects();
     else startEffects();
   });
-  if (!motion.matches) startEffects();
-  else stopEffects();
+  if (motion.matches) stopEffects();
 })();
