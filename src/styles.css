@@ -98,21 +98,6 @@ body { overscroll-behavior-x: none; }
   object-position: center top;
 }
 @media (max-width: 767px) {
-  .sticky-viewport {
-    align-items: center;
-    justify-content: center;
-    background-color: var(--sky);
-    background-image: url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg");
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-  .parallax-stage {
-    width: max(100vw, 177.7778svh);
-    height: auto;
-    aspect-ratio: var(--stage-ratio);
-    margin: 0;
-  }
   /* Recenter the three foreground cutouts inside the portrait crop. */
   .waterfall { left: 43.43%; }
   .house { left: 32.46%; }
