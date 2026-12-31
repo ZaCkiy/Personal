@@ -93,7 +93,15 @@ body { overscroll-behavior-x: none; }
     justify-content: center;
   }
   .parallax-stage {
+    width: 100vw;
+    height: 100svh;
+    aspect-ratio: auto;
     margin-inline: auto;
+  }
+  .sky,
+  .clouds,
+  .island {
+    height: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
