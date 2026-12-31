@@ -19,10 +19,12 @@ body { overscroll-behavior-x: none; }
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  isolation: isolate;
   background: var(--sky);
 }
 .parallax-stage {
   position: relative;
+  z-index: 0;
   flex: 0 0 auto;
   width: min(100vw, 177.7778vh);
   width: min(100vw, 177.7778svh);
