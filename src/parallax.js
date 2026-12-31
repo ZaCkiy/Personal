@@ -5,10 +5,14 @@ import { PARALLAX_CONFIG } from "./parallax-config.js";
   const stage = document.querySelector(".parallax-stage");
   const layers = [...document.querySelectorAll(".layer[data-layer]")];
   if (!track || !stage || layers.length !== Object.keys(PARALLAX_CONFIG.layers).length) return;
+  if (layers.some((layer) => !Object.hasOwn(PARALLAX_CONFIG.layers, layer.dataset.layer))) return;
 
   for (const [name, config] of Object.entries(PARALLAX_CONFIG.layers)) {
-    if (typeof config.scalePx === "number") {
+    if (Number.isFinite(config.scalePx)) {
       stage.style.setProperty(`--${name}-scale`, `${config.scalePx}px`);
+    }
+    if (Number.isFinite(config.offsetPx)) {
+      stage.style.setProperty(`--${name}-offset`, `${config.offsetPx}px`);
     }
   }
 
