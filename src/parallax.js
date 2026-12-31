@@ -1,19 +1,19 @@
+import { PARALLAX_CONFIG } from "./parallax-config.js";
+
 (() => {
   const track = document.querySelector(".parallax-track");
   const stage = document.querySelector(".parallax-stage");
   const layers = [...document.querySelectorAll(".layer[data-layer]")];
-  if (!track || !stage || layers.length !== 5) return;
+  if (!track || !stage || layers.length !== Object.keys(PARALLAX_CONFIG.layers).length) return;
+
+  for (const [name, config] of Object.entries(PARALLAX_CONFIG.layers)) {
+    if (typeof config.scalePx === "number") {
+      stage.style.setProperty(`--${name}-scale`, `${config.scalePx}px`);
+    }
+  }
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const layerSpeeds = Object.freeze({
-    sky: 0.06,
-    clouds: 0.11,
-    waterfall: -0.03,
-    house: -0.05,
-    island: -0.08
-  });
   const state = { progress: 0, raf: 0 };
-
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   function paint() {
@@ -22,17 +22,12 @@
     if (!stageHeight) return;
 
     const availableTrack = Math.max(1, track.offsetHeight - window.innerHeight);
-    const rawProgress = -track.getBoundingClientRect().top / availableTrack;
-    state.progress = clamp(rawProgress, 0, 1);
+    state.progress = clamp(-track.getBoundingClientRect().top / availableTrack, 0, 1);
 
     for (const layer of layers) {
-      const name = layer.dataset.layer;
-      const speed = layerSpeeds[name];
-      if (typeof speed !== "number") continue;
-
-      // Travel is proportional to the actual 16:9 stage height, so browser
-      // zoom and viewport changes preserve the same composition and depth.
-      const deltaY = stageHeight * state.progress * speed;
+      const config = PARALLAX_CONFIG.layers[layer.dataset.layer];
+      if (!config) continue;
+      const deltaY = stageHeight * state.progress * config.speed;
       layer.style.transform = `translate3d(0, ${deltaY.toFixed(2)}px, 0)`;
     }
   }
