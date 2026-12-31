@@ -1,4 +1,4 @@
-import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=mobile-stage-scale-500-20261231";
+import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=mobile-parallax-additive-500-20261231";
 
 (() => {
   const track = document.querySelector(".parallax-track");

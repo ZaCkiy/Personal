@@ -93,6 +93,11 @@ body { overscroll-behavior-x: none; }
   .sticky-viewport {
     align-items: flex-start;
     justify-content: center;
+    background-color: var(--sky);
+    background-image: url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
   .parallax-stage {
     width: 100vw;
