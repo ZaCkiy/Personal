@@ -42,3 +42,6 @@ footer{padding:32px 0 calc(32px + env(safe-area-inset-bottom));font-size:.875rem
 dialog{width:min(640px,100% - 32px);max-height:85vh;border:1px solid var(--action);border-radius:var(--r);background:var(--bg);color:var(--text);padding:24px}dialog::backdrop{background:rgba(1,0,48,.8)}dialog h3{font-size:1rem;margin:24px 0 8px}
 @media (max-width:900px){.menu{display:inline-flex}.nav nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:4px}.nav.open nav{display:flex}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Ensure primary navigation links meet the 44px touch-target minimum. */
+.nav nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:10px 0}
