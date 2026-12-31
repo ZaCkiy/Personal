@@ -1,4 +1,4 @@
-import { PARALLAX_CONFIG } from "./parallax-config.js?v=scale-module-audit-20261231";
+import { PARALLAX_CONFIG } from "./parallax-config.js?v=five-layer-single-scale-20261231";
 
 (() => {
   const track = document.querySelector(".parallax-track");
@@ -10,14 +10,26 @@ import { PARALLAX_CONFIG } from "./parallax-config.js?v=scale-module-audit-20261
   const foundNames = layers.map((layer) => layer.dataset.layer);
   const missingNames = expectedNames.filter((name) => !foundNames.includes(name));
   const unknownNames = foundNames.filter((name) => !Object.hasOwn(configs, name));
+  const duplicateNames = foundNames.filter((name, index) => foundNames.indexOf(name) !== index);
 
-  if (!track || !viewport || !stage || missingNames.length || unknownNames.length) {
+  if (
+    !track ||
+    !viewport ||
+    !stage ||
+    missingNames.length ||
+    unknownNames.length ||
+    duplicateNames.length ||
+    layers.length !== expectedNames.length
+  ) {
     console.error("[parallax] Layer configuration mismatch", {
       hasTrack: Boolean(track),
       hasViewport: Boolean(viewport),
       hasStage: Boolean(stage),
       missingNames,
-      unknownNames
+      unknownNames,
+      duplicateNames,
+      expectedLayerCount: expectedNames.length,
+      foundLayerCount: layers.length
     });
     return;
   }
