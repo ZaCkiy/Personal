@@ -20,8 +20,8 @@ Positive speeds move down while scrolling. Negative speeds move up. Movement is 
 |---|---:|---:|---:|---:|---|
 | Sky | 0% | -6% | 100% | 114% | cover |
 | Clouds | -2% | -4% | 104% | 112% | cover |
-| Waterfall | 46.43% | 22.75% | 35.94% | auto | contain |
-| House | 29.46% | 31.48% | 22.47% | auto | contain |
+| Waterfall | 46.43% | 24% | 35.94% | auto | contain |
+| House | 29.46% | 34% | 22.47% | auto | contain |
 | Floating island | 0% | 0% | 100% | 100% | contain |
 
 ## Structure
