@@ -1,25 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07133f">
-  <title>Personal</title>
-  <link rel="preload" as="image" href="./assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg">
-  <link rel="stylesheet" href="./src/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#010030">
+<title>Mohamad Muzakiy Asmanto — Creative Technologist</title>
+<meta name="description" content="Portfolio Mohamad Muzakiy Asmanto, Creative Technologist: seni, desain, coding, AI, dan game development.">
+<meta property="og:title" content="Muzakiy — Creative Technologist">
+<meta property="og:description" content="Create. Art. Explore. Express.">
+<link rel="preload" as="image" href="./assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@600;700&display=swap">
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./src/site.css">
 </head>
 <body>
-  <main class="parallax-track" aria-label="Floating island scene">
-    <div class="sticky-viewport">
-      <div class="parallax-stage">
-        <div class="layer sky" data-layer="sky" aria-hidden="true"></div>
-        <img class="layer clouds" data-layer="clouds" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1.png" alt="" draggable="false" aria-hidden="true">
-        <img class="layer waterfall" data-layer="waterfall" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png" alt="" draggable="false" aria-hidden="true">
-        <img class="layer house" data-layer="house" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png" alt="" draggable="false" aria-hidden="true">
-        <img class="layer island" data-layer="island" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png" alt="" draggable="false" aria-hidden="true">
-      </div>
+<a class="skip" href="#tentang">Lewati ke konten</a>
+<header class="nav">
+  <a class="logo" href="#beranda">MUZAKIY</a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Utama">
+    <a href="#tentang">Tentang</a><a href="#seni">Seni</a><a href="#karya">Karya</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a><a href="#lab">Lab</a><a class="btn" href="#kontak">Hubungi Saya</a>
+  </nav>
+</header>
+<main>
+<section id="beranda" class="parallax-track" aria-label="Beranda">
+  <div class="sticky-viewport">
+    <div class="parallax-stage">
+      <div class="layer sky" data-layer="sky" aria-hidden="true"></div>
+      <img class="layer clouds" data-layer="clouds" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1.png" alt="">
+      <img class="layer waterfall" data-layer="waterfall" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png" alt="">
+      <img class="layer house" data-layer="house" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png" alt="">
+      <img class="layer island" data-layer="island" src="./assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png" alt="">
     </div>
-  </main>
-  <script src="./src/parallax.js" defer></script>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Creative Technologist</p>
+        <h1>Mohamad Muzakiy Asmanto</h1>
+        <p>Create. Art. Explore. Express.</p>
+      </div>
+      <div class="actions"><a class="btn" href="#karya">Lihat Karya</a><a class="btn ghost" href="#kontak">Ajak Kolaborasi</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang"><div class="wrap split">
+  <div><p class="eyebrow">01 · Tentang</p><h2>From Curiosity to Creation.</h2></div>
+  <div><p>Perjalanan saya berawal dari ketertarikan pada teknologi dan elektronik, lalu berkembang ke gaming, desain, seni, hospitality, dan teknologi digital.</p><p>Setiap pengalaman memberi perspektif berbeda. Kini semuanya menjadi fondasi untuk mengeksplorasi kreativitas melalui teknologi.</p></div>
+</div></section>
+
+<section id="seni" class="light"><div class="wrap">
+  <p class="eyebrow">02 · Art &amp; Creative Expression</p><h2>Seni dalam tiga tingkat</h2>
+  <div class="grid">
+    <article class="card"><h3>Sebagai karya</h3><p>Ilustrasi, digital painting, poster, eksplorasi karakter dan lingkungan, serta karya personal.</p></article>
+    <article class="card"><h3>Sebagai bahasa visual</h3><p>Visual storytelling, simbol, komposisi, warna dan tekstur, serta paduan tradisional dan digital.</p></article>
+    <article class="card"><h3>Sebagai teknologi</h3><p>Generative art, AI-assisted art, creative coding, interactive art, dan digital world building.</p></article>
+  </div>
+</div></section>
+
+<section id="karya"><div class="wrap">
+  <p class="eyebrow">03 · Selected Works</p><h2>Karya lintas bidang</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+  <div class="grid" id="works" aria-live="polite"><p>Memuat karya…</p></div>
+  <noscript><p>Aktifkan JavaScript untuk melihat daftar karya.</p></noscript>
+</div></section>
+
+<section id="keahlian"><div class="wrap">
+  <p class="eyebrow">04 · Expertise</p><h2>Lima pilar</h2>
+  <ol class="rows">
+    <li><h3>Art &amp; Artistic Expression</h3><p>Seni digital, ilustrasi, visual storytelling, budaya, estetika.</p></li>
+    <li><h3>Design &amp; Creativity</h3><p>Graphic design, visual identity, UI/UX, art direction.</p></li>
+    <li><h3>Coding &amp; Digital Development</h3><p>Web development, programming, interactive experiences.</p></li>
+    <li><h3>AI &amp; Technology</h3><p>Eksplorasi AI, automation, hardware, Arduino, PCB.</p></li>
+    <li><h3>Game Development &amp; Experiments</h3><p>Game systems, game design, world building, 3D, prototyping.</p></li>
+  </ol>
+</div></section>
+
+<section id="perjalanan" class="light"><div class="wrap">
+  <p class="eyebrow">05 · Journey</p><h2>Perjalanan</h2>
+  <ol class="rows">
+    <li><h3>2021–2024 · Technical Foundation</h3><p>SMK Negeri 1 Nglegok, Teknik Elektronika Industri. PCB, rangkaian, Arduino. Pengalaman di PCB MAS Production Blitar.</p></li>
+    <li><h3>2024 · Gaming Exploration</h3><p>ACE Gaming Blitar: aktivitas gaming, kerja tim, lingkungan industri game.</p></li>
+    <li><h3>2025–2026 · Hospitality Journey</h3><p>Puri Perdana Hotel Blitar dan Horison Arcadia Mangga Dua Jakarta: pelayanan, komunikasi, disiplin, adaptasi.</p></li>
+    <li><h3>Sekarang · Creative Technology</h3><p>Seni, desain, coding, AI, game development, dan eksperimen digital.</p></li>
+  </ol>
+  <h3>Pendidikan lanjutan &amp; pelatihan</h3>
+  <p>Dreamile International Hotel &amp; Business Academy (Hospitality &amp; Business) dan AHLEI. Dokumen pendukung menyusul.</p>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <p class="eyebrow">06 · Experimental Lab</p><h2>Yang sedang dieksplorasi</h2>
+  <div class="grid">
+    <article class="card"><span class="tag">Concept / Research</span><h3>AI &amp; automation</h3><p>Alur kerja berbantuan AI untuk proses kreatif.</p></article>
+    <article class="card"><span class="tag">Concept / Research</span><h3>Creative coding</h3><p>Generative art dan visual interaktif.</p></article>
+    <article class="card"><span class="tag">Concept / Research</span><h3>Game prototype</h3><p>Sistem game dan world building.</p></article>
+  </div>
+</div></section>
+
+<section id="kontak"><div class="wrap split">
+  <div><p class="eyebrow">07 · Contact</p><h2>Mari berkolaborasi</h2><p>Terbuka untuk proyek kreatif, teknologi, dan peluang profesional.</p><p><a href="https://github.com/ZaCkiy" rel="noopener">GitHub: ZaCkiy</a></p></div>
+  <form id="form" novalidate>
+    <label for="nama">Nama</label><input id="nama" required autocomplete="name" aria-describedby="e-nama"><small id="e-nama"></small>
+    <label for="pesan">Pesan</label><textarea id="pesan" rows="5" required aria-describedby="e-pesan"></textarea><small id="e-pesan"></small>
+    <button class="btn" type="submit">Salin Pesan</button>
+    <p id="status" role="status">Pesan disalin ke clipboard agar bisa Anda kirim lewat kanal pilihan.</p>
+  </form>
+</div></section>
+</main>
+<footer class="wrap">© 2026 Mohamad Muzakiy Asmanto · <a href="#beranda">Kembali ke atas</a></footer>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<script src="./src/parallax.js" defer></script>
+<script src="./src/app.js" defer></script>
 </body>
 </html>
