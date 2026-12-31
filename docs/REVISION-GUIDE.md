@@ -20,8 +20,8 @@ Positive speeds move down while scrolling. Negative speeds move up. Movement is 
 |---|---:|---:|---:|---:|---|
 | Sky | 0% | -6% | 100% | 114% | cover |
 | Clouds | -2% | -4% | 104% | 112% | cover |
-| Waterfall | 46.43% | 22.75% | 35.94% | auto | contain |
-| House | 29.46% | 31.48% | 22.47% | auto | contain |
+| Waterfall | 46.43% | 24% | 35.94% | auto | contain |
+| House | 29.46% | 34% | 22.47% | auto | contain |
 | Floating island | 0% | 0% | 100% | 100% | contain |
 
 ## Structure
@@ -33,7 +33,9 @@ Positive speeds move down while scrolling. Negative speeds move up. Movement is 
 
 ## Editing
 
-Adjust the percentage values and `object-fit` in `src/styles.css`. Adjust speeds in the `layerSpeeds` map in `src/parallax.js`. Do not replace stage-height normalization with fixed-pixel scroll distances. `prefers-reduced-motion` must keep the scene static.
+Adjust percentage positions and `object-fit` in `src/styles.css`. Adjust speed and additive scale in `src/parallax-config.js`. `scalePx: 600` adds 600 rendered CSS pixels to each layer's base width before the scale transform. Do not replace stage-height normalization with fixed-pixel scroll distances. `prefers-reduced-motion` must keep the scene static.
+
+On mobile, preserve the 16:9 coordinate stage and size it with `max(100vw, 177.7778svh)`. The viewport crops the landscape scene to fit instead of stretching the artwork into a portrait canvas.
 
 ## Asset mapping
 
