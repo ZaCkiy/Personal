@@ -8,7 +8,7 @@
 html, body { margin: 0; width: 100%; min-height: 100%; background: var(--sky); overflow-x: clip; }
 html { scrollbar-color: #5264a6 #081747; }
 body { overscroll-behavior-x: none; }
-.parallax-track { position: relative; height: 260vh; min-height: 1500px; background: var(--sky); }
+.parallax-track { position: relative; z-index: 1; height: 260vh; min-height: 1500px; background: var(--sky); }
 .sticky-viewport {
   position: sticky;
   top: 0;
@@ -20,14 +20,14 @@ body { overscroll-behavior-x: none; }
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: var(--sky);
+  background: var(--sky) url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg") center top / cover no-repeat;
 }
 .parallax-stage {
   position: relative;
   z-index: 0;
   flex: 0 0 auto;
-  width: min(100vw, 177.7778vh);
-  width: min(100vw, 177.7778svh);
+  width: max(100vw, 177.7778vh);
+  width: max(100vw, 177.7778svh);
   aspect-ratio: var(--stage-ratio);
   overflow: hidden;
   isolation: isolate;
@@ -95,7 +95,7 @@ body { overscroll-behavior-x: none; }
     justify-content: center;
     background-color: var(--sky);
     background-image: url("../assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg");
-    background-position: center center;
+    background-position: center top;
     background-size: cover;
     background-repeat: no-repeat;
   }
