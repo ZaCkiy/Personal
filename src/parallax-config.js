@@ -53,7 +53,7 @@ export const PARALLAX_OBJECT_LAYOUT = {
       scale: 1,       // Ubah ukuran pulau di Desktop
       top: 0,         // Posisi ATAS (%) di Desktop
       left: 0,        // Posisi KIRI (%) di Desktop
-      bottom: null,   // Posisi BAWAH (%) di Desktop
+      bottom: -88,   // Posisi BAWAH (%) di Desktop
       right: null     // Posisi KANAN (%) di Desktop
     },
     mobile: {
