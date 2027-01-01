@@ -69,7 +69,7 @@ export const PARALLAX_OBJECT_LAYOUT = {
   waterfall: {
     desktop: {
       scale: 1,       // Ubah ukuran cliff/air terjun di Desktop
-      top: 66.8,      // Posisi ATAS (%) di Desktop
+      top: 63.8,      // Posisi ATAS (%) di Desktop
       left: 46.8,     // Posisi KIRI (%) di Desktop
       bottom: null,   // Posisi BAWAH (%) di Desktop
       right: null     // Posisi KANAN (%) di Desktop
