@@ -33,7 +33,7 @@ export const PARALLAX_OBJECT_LAYOUT = {
   house: {
     desktop: {
       scale: 1,       // Ubah ukuran rumah di Desktop (contoh: 1.08 untuk memperbesar 8%)
-      top: 71.1,      // Posisi ATAS (%) di Desktop
+      top: 73.1,      // Posisi ATAS (%) di Desktop
       left: 29.6,     // Posisi KIRI (%) di Desktop
       bottom: null, // Posisi BAWAH (%) — isi angka & set top: null jika ingin patokan bawah
       right: null     // Posisi KANAN (%) — isi angka & set left: null jika ingin patokan kanan
