@@ -7,12 +7,13 @@ const ASSETS = new Map([
   ["/src/site.css", ["src/site.css", "text/css; charset=utf-8"]],
   ["/src/fx.css", ["src/fx.css", "text/css; charset=utf-8"]],
   ["/src/app.js", ["src/app.js", "application/javascript; charset=utf-8"]],
-  ["/src/worker.js", ["src/worker.js", "application/javascript; charset=utf-8"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", "image/jpeg"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.png", "image/png"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", "image/png"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", "image/png"]],
-  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", "image/png"]]
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", "image/png"]],
+  ["/assets/card-frame.png", ["assets/card-frame.png", "image/png"]],
+  ["/assets/profile-photo.jpg", ["assets/profile-photo.jpg", "image/jpeg"]]
 ]);
 
 const CACHE_SECONDS = 3600;
