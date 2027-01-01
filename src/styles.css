@@ -350,6 +350,13 @@ body { overscroll-behavior-x: none; }
   100% { transform: translate3d(0, 0, 0) scale(1); }
 }
 
+/* Desktop: ukuran pulau mengikuti tinggi layar agar pohon tidak terpotong; latar ikut diturunkan */
+@media (min-width: 901px) {
+  .island-rig { width: min(200svh, 135vw); bottom: 5.5svh; }
+  .sky { top: -7%; }
+  .clouds { top: -3%; }
+}
+
 @media (max-width: 900px) {
   .parallax-track {
     height: 195vh;

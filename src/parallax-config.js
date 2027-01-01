@@ -33,9 +33,9 @@ export const PARALLAX_OBJECT_LAYOUT = {
   house: {
     desktop: {
       scale: 1,       // Ubah ukuran rumah di Desktop (contoh: 1.08 untuk memperbesar 8%)
-      top: 31.1,      // Posisi ATAS (%) di Desktop
+      top: 42.6,      // Posisi ATAS (%) di Desktop
       left: 29.6,     // Posisi KIRI (%) di Desktop
-      bottom: 30,   // Posisi BAWAH (%) — isi angka & set top: null jika ingin patokan bawah
+      bottom: null, // Posisi BAWAH (%) — isi angka & set top: null jika ingin patokan bawah
       right: null     // Posisi KANAN (%) — isi angka & set left: null jika ingin patokan kanan
     },
     mobile: {
@@ -51,9 +51,9 @@ export const PARALLAX_OBJECT_LAYOUT = {
   island: {
     desktop: {
       scale: 1,       // Ubah ukuran pulau di Desktop
-      top: 0,         // Posisi ATAS (%) di Desktop
+      top: 11.5,         // Posisi ATAS (%) di Desktop
       left: 0,        // Posisi KIRI (%) di Desktop
-      bottom: -88,   // Posisi BAWAH (%) di Desktop
+      bottom: null, // Posisi BAWAH (%) di Desktop
       right: null     // Posisi KANAN (%) di Desktop
     },
     mobile: {
@@ -69,7 +69,7 @@ export const PARALLAX_OBJECT_LAYOUT = {
   waterfall: {
     desktop: {
       scale: 1,       // Ubah ukuran cliff/air terjun di Desktop
-      top: 22.8,      // Posisi ATAS (%) di Desktop
+      top: 34.3,      // Posisi ATAS (%) di Desktop
       left: 46.8,     // Posisi KIRI (%) di Desktop
       bottom: null,   // Posisi BAWAH (%) di Desktop
       right: null     // Posisi KANAN (%) di Desktop
