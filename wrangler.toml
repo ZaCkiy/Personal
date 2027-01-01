@@ -2,10 +2,6 @@ name = "personal"
 main = "src/worker.js"
 compatibility_date = "2026-12-30"
 
-[assets]
-directory = "."
-binding = "ASSETS"
-run_worker_first = false
 
 [observability]
 enabled = true
