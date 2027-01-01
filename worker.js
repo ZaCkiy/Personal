@@ -1,0 +1,74 @@
+const ASSETS = new Map([
+  ["/", ["index.html", "text/html; charset=utf-8"]],
+  ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/src/styles.css", ["src/styles.css", "text/css; charset=utf-8"]],
+  ["/src/parallax.js", ["src/parallax.js", "application/javascript; charset=utf-8"]],
+  ["/src/parallax-config.js", ["src/parallax-config.js", "application/javascript; charset=utf-8"]],
+  ["/src/site.css", ["src/site.css", "text/css; charset=utf-8"]],
+  ["/src/fx.css", ["src/fx.css", "text/css; charset=utf-8"]],
+  ["/src/app.js", ["src/app.js", "application/javascript; charset=utf-8"]],
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg", "image/jpeg"]],
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1.png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1.png", "image/png"]],
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (1).png", "image/png"]],
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", "image/png"]],
+  ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", "image/png"]],
+  ["/assets/card-frame.png", ["assets/card-frame.png", "image/png"]],
+  ["/assets/profile-photo.jpg", ["assets/profile-photo.jpg", "image/jpeg"]]
+]);
+
+const CACHE_SECONDS = 3600;
+const UPSTREAM_BASE = "https://raw.githubusercontent.com/ZaCkiy/Personal/main/";
+
+export default {
+  async fetch(request) {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" }
+      });
+    }
+
+    let path;
+    try {
+      path = decodeURIComponent(new URL(request.url).pathname);
+    } catch {
+      return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
+    }
+
+    const asset = ASSETS.get(path);
+    if (!asset) return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
+
+    const [filePath, contentType] = asset;
+    const upstreamUrl = new URL(filePath.split("/").map(encodeURIComponent).join("/"), UPSTREAM_BASE);
+
+    try {
+      const upstream = await fetch(upstreamUrl, {
+        method: "GET",
+        cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS }
+      });
+
+      if (!upstream.ok) {
+        return new Response("Asset unavailable", {
+          status: 502,
+          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+        });
+      }
+
+      const headers = new Headers(upstream.headers);
+      headers.set("Content-Type", contentType);
+      headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Cross-Origin-Resource-Policy", "same-origin");
+
+      return new Response(request.method === "HEAD" ? null : upstream.body, {
+        status: upstream.status,
+        headers
+      });
+    } catch {
+      return new Response("Asset unavailable", {
+        status: 502,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+  }
+};

@@ -1,7 +1,11 @@
-# Personal
+# Scene assets
 
-Minimal landing page focused on a smooth multi-layer parallax scene.
+Place the five transparent/background layers here using these exact names:
 
-## Development
+- `Gemini_Generated_Image_37e8dca79b650bb1.jpeg`: night sky background (opaque)
+- `Gemini_Generated_Image_37e8dca79b650bb1.png`: cloud layer (transparent)
+- `Gemini_Generated_Image_37e8dca79b650bb1 (3).png`: waterfall and cliff layer (transparent)
+- `Gemini_Generated_Image_37e8dca79b650bb1 (2).png`: floating island and tree layer (transparent)
+- `Gemini_Generated_Image_37e8dca79b650bb1 (1).png`: house layer (transparent)
 
-Open `index.html` in a local static server. The hero scene uses transparent image layers in `assets/`.
+The sixth supplied composite image is a visual placement reference and is not rendered as a layer.

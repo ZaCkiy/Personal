@@ -1,0 +1,44 @@
+:root{
+--i-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+--i-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 7l9 7 9-7'/%3E%3C/svg%3E");
+--i-copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 9h11v11H9zM5 15H4V4h11v1'/%3E%3C/svg%3E");
+--i-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M14 4l6 6-9 9H5v-6zM12 6l6 6'/%3E%3C/svg%3E");
+--i-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+--i-code:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E");
+--i-chip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'/%3E%3C/svg%3E");
+--i-game:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10a5 5 0 014 8c-1 3-3 3-5 0H8c-2 3-4 3-5 0a5 5 0 014-8zM8 10v4M6 12h4M16 12h1'/%3E%3C/svg%3E")}
+body .btn::after,body .menu::after,body .card h3::before,body .rows h3::before,body #kontak a::after{content:"";display:inline-block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;transition:transform .25s}
+body .btn::after{--i:var(--i-arrow);margin-left:8px}
+body .btn[href="#kontak"]::after{--i:var(--i-mail)}
+body form .btn::after{--i:var(--i-copy)}
+body .menu::after{--i:var(--i-code);margin-left:8px}
+body #kontak a::after{--i:var(--i-arrow);margin-left:8px;vertical-align:middle}
+body .card h3::before{display:block;width:32px;height:32px;margin-bottom:16px;--i:var(--i-art)}
+body .card:nth-child(2) h3::before{--i:var(--i-eye)}
+body .card:nth-child(3) h3::before{--i:var(--i-chip)}
+body #lab .card:nth-child(1) h3::before{--i:var(--i-chip)}
+body #lab .card:nth-child(2) h3::before{--i:var(--i-code)}
+body #lab .card:nth-child(3) h3::before{--i:var(--i-game)}
+body .rows h3::before{margin-right:12px;vertical-align:-4px;--i:var(--i-art)}
+body .rows li:nth-child(2) h3::before{--i:var(--i-eye)}
+body .rows li:nth-child(3) h3::before{--i:var(--i-code)}
+body .rows li:nth-child(4) h3::before{--i:var(--i-chip)}
+body #keahlian li:nth-child(5) h3::before{--i:var(--i-game)}
+body .btn:hover::after,body .rows li:hover h3::before{transform:translateX(4px)}
+body .card:hover h3::before{transform:translateY(-4px) scale(1.15)}
+body .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .2s}
+body .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(114,38,255,.45)}
+body .btn:active{transform:scale(.96)}
+body .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-120%);transition:transform .6s}
+body .btn:hover::before{transform:translateX(120%)}
+body .card{transition:transform .3s,box-shadow .3s,border-color .3s}
+body .card:hover,body button.card:focus-visible{transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px);box-shadow:0 16px 40px rgba(114,38,255,.3);border-color:#f042ff}
+body .card:active{transform:scale(.98)}
+/* underline disabled for tap-pill-glide nav */
+body #karya,body #lab{isolation:isolate}
+body #karya::before,body #lab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(2px 2px at 20px 30px,#87f5f5,transparent),radial-gradient(2px 2px at 110px 140px,#f042ff,transparent),radial-gradient(1px 1px at 190px 80px,#ffe5f1,transparent);background-size:220px 200px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15}to{opacity:.6}}
+@keyframes rise{from{opacity:0;translate:0 32px}to{opacity:1;translate:0 0}}
+body .hero>*{animation:rise .8s ease-out both}
+@supports (animation-timeline:view()){body main h2,body .card,body .rows li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+@media (prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation:none!important;transition:none!important}body .card:hover,body .btn:hover{transform:none}}
