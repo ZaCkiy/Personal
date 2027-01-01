@@ -1,5 +1,6 @@
 (() => {
   const $ = (s) => document.querySelector(s);
+  const t = (key, fallback = '') => { const lang = document.getElementById('langToggle')?.dataset.lang || 'id'; const dict = lang === 'en' ? window.LANG_EN : window.LANG_ID; return dict?.[key] ?? fallback; };
   const nav = $('.nav'), menu = $('.menu');
   const solid = () => nav.classList.toggle('solid', scrollY > innerHeight * 0.6);
   addEventListener('scroll', solid, { passive: true });
@@ -12,7 +13,7 @@
     nav.classList.toggle('open', isOpen);
     linksEl?.classList.toggle('open', isOpen);
     menu.setAttribute('aria-expanded', String(isOpen));
-    menu.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    menu.setAttribute('aria-label', isOpen ? t('a11y.menu.close', 'Tutup menu navigasi') : t('a11y.menu.open', 'Buka menu navigasi'));
     if (isOpen) {
       document.body.style.overflow = '';
       requestAnimationFrame(() => {
@@ -208,7 +209,7 @@
   function buildSharedContent(p) {
     stopPulseEffect();
     const media = el('div', '', p.gallery ? 'shared-media shared-media--gallery' : 'shared-media');
-    const closeBtn = el('button', 'Tutup', 'shared-close');
+    const closeBtn = el('button', t('works.close', 'Tutup'), 'shared-close');
     closeBtn.type = 'button';
     closeBtn.addEventListener('click', closeShared);
     media.append(closeBtn);
@@ -217,7 +218,7 @@
     } else {
       media.append(
         el('span', p.category, 'stack-cat'),
-        el('p', 'Karya untuk kategori ini segera ditambahkan', 'stack-placeholder')
+        el('p', t('works.empty', 'Karya untuk kategori ini segera ditambahkan'), 'stack-placeholder')
       );
     }
 
@@ -229,11 +230,13 @@
     if (p.hasDescription && p.sections) {
       for (const [k, v] of Object.entries(p.sections)) {
         const sec = el('div', '', 'shared-section');
-        sec.append(el('h3', k), el('p', v));
+        const sectionKey = ({ 'Overview': p.category === 'Game Development' ? 'works.game.overview' : 'works.uiux.overview', 'Store Control Panel': 'works.uiux.store', 'My RA': 'works.uiux.myra', 'Pelhog Music': 'works.uiux.pelhog', 'Self Up': 'works.uiux.selfup', 'All Repo GitHub': 'works.uiux.github', 'BTC Bitcoin Tracker (Statistik Harga)': 'works.uiux.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.uiux.btc.home', 'Art World Camp': 'works.game.awc', 'Bull Cart Tycoon': 'works.game.bct', 'UI & Inventory System': 'works.game.ui', 'Seller & Economy Loop': 'works.game.economy', 'Tools & Development': 'works.game.tools', 'Status': 'works.game.status' })[k];
+        const sectionTitleKey = ({ 'BTC Bitcoin Tracker (Statistik Harga)': 'works.section.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.section.btc.home' })[k];
+        sec.append(el('h3', sectionTitleKey ? t(sectionTitleKey, k) : k), el('p', sectionKey ? t(sectionKey, v) : v));
         body.append(sec);
       }
     } else {
-      body.append(el('p', 'Deskripsi untuk kategori ini segera ditambahkan', 'shared-empty-desc'));
+      body.append(el('p', t('works.empty.description', 'Deskripsi untuk kategori ini segera ditambahkan'), 'shared-empty-desc'));
     }
 
     sharedPanel.replaceChildren(media, body);
@@ -356,17 +359,17 @@
         const mainCell = el('div', '', 'bento-cell bento-cell--main');
         mainCell.append(
           el('span', p.category, 'stack-cat'),
-          el('span', 'Karya untuk kategori ini segera ditambahkan', 'stack-placeholder')
+          el('span', t('works.empty', 'Karya untuk kategori ini segera ditambahkan'), 'stack-placeholder')
         );
         const sideTop = el('div', '', 'bento-cell bento-cell--side');
-        sideTop.append(el('span', 'Preview 01', 'bento-label'));
+        sideTop.append(el('span', t('works.preview.one', 'Preview 01'), 'bento-label'));
         const sideBot = el('div', '', 'bento-cell bento-cell--side');
-        sideBot.append(el('span', 'Preview 02', 'bento-label'));
+        sideBot.append(el('span', t('works.preview.two', 'Preview 02'), 'bento-label'));
         visual.append(mainCell, sideTop, sideBot);
       }
 
       const meta = el('div', '', 'stack-card-meta');
-      meta.append(el('strong', p.title), el('span', 'Tekan untuk melihat deskripsi →'));
+      meta.append(el('strong', p.title), el('span', t('works.open.hint', 'Tekan untuk melihat deskripsi →')));
 
       card.append(visual, meta);
 
@@ -377,19 +380,29 @@
       return folder;
     }));
 
-    for (const b of filters.children) b.setAttribute('aria-pressed', String(b.textContent === cat));
+    for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.category === cat));
     if (shouldScroll) {
       works.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
   for (const c of categories) {
-    const b = el('button', c);
+    const categoryKeys = { 'Semua': 'works.category.all', 'UI/UX & Web': 'works.category.uiux', 'Game Development': 'works.category.game', 'AI & Technology': 'works.category.ai', 'Graphic & Visual Design': 'works.category.design', 'Experimental Projects': 'works.category.experimental' };
+    const b = el('button', t(categoryKeys[c], c));
+    b.dataset.category = c;
     b.type = 'button';
-    b.addEventListener('click', () => render(c, true));
+    b.addEventListener('click', () => renderWorks(c, true));
     filters.append(b);
   }
-  render('Semua', false);
+  let activeCategory = 'Semua';
+  const renderWorks = (category = activeCategory, shouldScroll = false) => { activeCategory = category; render(category, shouldScroll); };
+  renderWorks('Semua', false);
+
+  window.addEventListener('portfolio:languagechange', () => {
+    const categoryKeys = { 'Semua': 'works.category.all', 'UI/UX & Web': 'works.category.uiux', 'Game Development': 'works.category.game', 'AI & Technology': 'works.category.ai', 'Graphic & Visual Design': 'works.category.design', 'Experimental Projects': 'works.category.experimental' };
+    for (const b of filters.children) b.textContent = t(categoryKeys[b.dataset.category], b.dataset.category);
+    renderWorks(activeCategory, false);
+  });
 
   $('#form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -397,19 +410,19 @@
     for (const f of fields) {
       const bad = !f.value.trim();
       f.setAttribute('aria-invalid', bad);
-      $('#e-' + f.id).textContent = bad ? 'Bagian ini wajib diisi.' : '';
+      $('#e-' + f.id).textContent = bad ? t('form.required', 'Bagian ini wajib diisi.') : '';
     }
     const first = fields.find((f) => !f.value.trim());
     if (first) return first.focus();
     const button = e.target.querySelector('button'), status = $('#status');
-    button.disabled = true; button.textContent = 'Menyalin…';
+    button.disabled = true; button.textContent = t('form.copying', 'Menyalin…');
     try {
       await navigator.clipboard.writeText(`Halo Muzakiy, saya ${fields[0].value.trim()}.\n\n${fields[1].value.trim()}`);
-      status.textContent = 'Pesan tersalin. Tempelkan di kanal pilihan Anda.';
+      status.textContent = t('form.copied', 'Pesan tersalin. Tempelkan di kanal pilihan Anda.');
     } catch {
-      status.textContent = 'Gagal menyalin. Silakan salin pesan secara manual.';
+      status.textContent = t('form.copy.failed', 'Gagal menyalin. Silakan salin pesan secara manual.');
     }
-    button.disabled = false; button.textContent = 'Salin Pesan';
+    button.disabled = false; button.textContent = t('form.copy', 'Salin Pesan');
   });
 
   // Efek dekoratif berhenti dan kembali aktif saat preferensi motion berubah.
@@ -974,6 +987,22 @@
         el.textContent = dict[key];
       }
     });
+
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+      for (const entry of el.getAttribute('data-i18n-attr').split(';')) {
+        const [attr, key] = entry.split(':').map((part) => part.trim());
+        if (attr && key && dict[key] !== undefined) el.setAttribute(attr, dict[key]);
+      }
+    });
+    document.querySelectorAll('[data-i18n-caption]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-caption');
+      if (key && dict[key] !== undefined) el.setAttribute('data-caption', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-sub]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-sub');
+      if (key && dict[key] !== undefined) el.setAttribute('data-sub', dict[key]);
+    });
+    window.dispatchEvent(new CustomEvent('portfolio:languagechange', { detail: { lang: isEn ? 'en' : 'id' } }));
 
     document.querySelectorAll('#perjalanan .journey-toggle').forEach((jb) => {
       const isOpen = jb.getAttribute('aria-expanded') === 'true';

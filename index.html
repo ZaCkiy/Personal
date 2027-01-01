@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#010030">
 <title>Mohamad Muzakiy Asmanto — Creative Technologist</title>
-<meta name="description" content="Portfolio Mohamad Muzakiy Asmanto, Creative Technologist: seni, desain, coding, AI, dan game development.">
+<meta name="description" content="Portfolio Mohamad Muzakiy Asmanto, Creative Technologist: seni, desain, coding, AI, dan game development." data-i18n-attr="content:meta.description">
 <meta property="og:title" content="Muzakiy — Creative Technologist">
 <meta property="og:description" content="Create. Art. Explore. Express.">
 <link rel="preload" as="image" href="./assets/Gemini_Generated_Image_37e8dca79b650bb1.jpeg">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="./src/site.css">
 </head>
 <body>
-<a class="skip" href="#tentang">Lewati ke konten</a>
+<a class="skip" href="#tentang" data-i18n="a11y.skip">Lewati ke konten</a>
 <header class="nav">
   <a class="logo logo-jack-wrap" href="#beranda" aria-label="JACK Home">
     <img src="./assets/logo-jack.png" alt="JACK Logo" class="nav-jack-logo" draggable="false">
@@ -24,7 +24,7 @@
     </span>
   </a>
   <div class="nav-right-group">
-    <button type="button" class="lang-switch" id="langToggle" role="switch" aria-checked="false" aria-label="Ganti bahasa Indonesia / English" data-lang="id">
+    <button type="button" class="lang-switch" id="langToggle" role="switch" aria-checked="false" aria-label="Ganti bahasa Indonesia / English" data-i18n-attr="aria-label:a11y.language" data-lang="id">
       <span class="lang-switch-labels" aria-hidden="true">
         <span class="lang-lbl lang-lbl--in">IN</span>
         <span class="lang-lbl lang-lbl--en">EN</span>
@@ -36,14 +36,14 @@
       </span>
     </button>
     <div class="nav-morph" id="navMorph">
-      <button type="button" class="menu menu-dots-btn nav-morph-head" aria-expanded="false" aria-controls="links" aria-label="Buka menu navigasi">
+      <button type="button" class="menu menu-dots-btn nav-morph-head" aria-expanded="false" aria-controls="links" aria-label="Buka menu navigasi" data-i18n-attr="aria-label:a11y.menu.open">
         <svg class="icon-dots" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="5.5" r="2.1"/>
           <circle cx="12" cy="12" r="2.1"/>
           <circle cx="12" cy="18.5" r="2.1"/>
         </svg>
         <span class="minimize-content" aria-hidden="true">
-          <span class="minimize-label">Minimize</span>
+          <span class="minimize-label" data-i18n="nav.minimize">Minimize</span>
           <svg class="icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m6 15 6-6 6 6"/>
           </svg>
@@ -51,7 +51,7 @@
       </button>
       <div class="nav-morph-body">
         <div class="nav-morph-inner">
-          <nav id="links" class="nav-pill" aria-label="Utama">
+          <nav id="links" class="nav-pill" aria-label="Utama" data-i18n-attr="aria-label:a11y.navigation">
             <span class="nav-glide-pill" aria-hidden="true"></span>
             <a href="#tentang" data-i18n="nav.tentang">Tentang</a>
             <a href="#seni" data-i18n="nav.seni">Seni</a>
@@ -83,11 +83,11 @@
     <div class="hero-layout">
       <div class="hero hero-copy">
         <div>
-          <p class="eyebrow">Creative Technologist</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Creative Technologist</p>
           <h1>Mohamad Muzakiy Asmanto</h1>
           <p>Create. Art. Explore. Express.</p>
         </div>
-        <div class="actions"><a class="btn" href="#karya">Creation</a><a class="btn ghost" href="#kontak">Collaboration</a></div>
+        <div class="actions"><a class="btn" href="#karya" data-i18n="hero.creation">Creation</a><a class="btn ghost" href="#kontak" data-i18n="hero.collaboration">Collaboration</a></div>
       </div>
       <div class="hero-card-slot">
         <span class="card-trail t1" aria-hidden="true"></span>
@@ -95,7 +95,7 @@
         <span class="card-trail t3" aria-hidden="true"></span>
         <div class="card-slide-wrap">
           <div class="card-float-wrap">
-            <button type="button" class="card-flip-btn" id="profileFlipCard" aria-pressed="false" aria-label="Balik kartu foto profil">
+            <button type="button" class="card-flip-btn" id="profileFlipCard" aria-pressed="false" aria-label="Balik kartu foto profil" data-i18n-attr="aria-label:a11y.profile.flip">
               <span class="card-3d">
                 <span class="card-face card-face-front">
                   <span class="card-window card-window-photo">
@@ -117,14 +117,14 @@
             </button>
           </div>
         </div>
-        <span class="card-tap-hint" id="cardTapHint">Tap untuk flip</span>
+        <span class="card-tap-hint" id="cardTapHint" data-i18n="hero.tap">Tap untuk flip</span>
       </div>
     </div>
   </div>
 </section>
 
 <section id="tentang"><div class="wrap split">
-  <div><p class="eyebrow" data-i18n="about.eyebrow">01 · Tentang</p><h2>From Curiosity to Creation.</h2></div>
+  <div><p class="eyebrow" data-i18n="about.eyebrow">01 · Tentang</p><h2 data-i18n="about.title">From Curiosity to Creation.</h2></div>
   <div><p data-i18n="about.p1">Perjalanan saya berawal dari ketertarikan pada teknologi dan elektronik, lalu berkembang ke gaming, desain, seni, hospitality, dan teknologi digital.</p><p data-i18n="about.p2">Setiap pengalaman memberi perspektif berbeda. Kini semuanya menjadi fondasi untuk mengeksplorasi kreativitas melalui teknologi.</p></div>
 </div></section>
 
@@ -139,9 +139,9 @@
 
 <section id="karya"><div class="wrap">
   <p class="eyebrow" data-i18n="works.eyebrow">03 · Selected Works</p><h2 data-i18n="works.title">Karya lintas bidang</h2>
-  <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
-  <div class="stack-deck" id="works" aria-live="polite"><p>Memuat karya…</p></div>
-  <noscript><p>Aktifkan JavaScript untuk melihat daftar karya.</p></noscript>
+  <div class="filters" id="filters" role="group" aria-label="Filter kategori" data-i18n-attr="aria-label:works.filter.label"></div>
+  <div class="stack-deck" id="works" aria-live="polite"><p data-i18n="works.loading">Memuat karya…</p></div>
+  <noscript><p data-i18n="works.noscript">Aktifkan JavaScript untuk melihat daftar karya.</p></noscript>
 </div></section>
 
 <section id="keahlian"><div class="wrap">
@@ -161,7 +161,7 @@
     <li class="journey-item">
       <div class="journey-head">
         <h3>2021–2024 · Technical Foundation</h3>
-        <button type="button" class="journey-toggle" aria-expanded="false" aria-controls="journey-panel-1">Lihat Album</button>
+        <button type="button" class="journey-toggle" data-i18n="journey.btn_open" aria-expanded="false" aria-controls="journey-panel-1">Lihat Album</button>
       </div>
       <p class="journey-desc" data-i18n="journey.j1.desc">SMK Negeri 1 Nglegok, Teknik Elektronika Industri. PCB, rangkaian, Arduino. Pengalaman di PCB MAS Production Blitar.</p>
       <div class="journey-expand" id="journey-panel-1" aria-hidden="true">
@@ -169,19 +169,19 @@
           <div class="journey-library" data-scramble-marquee>
             <div class="marquee-viewport" aria-label="Album dokumentasi Technical Foundation">
               <div class="marquee-track">
-                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023">
+                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" data-i18n-caption="journey.caption.pcb">
                   <img src="./assets/journey-tech-01.jpg" alt="Praktek kerja lapangan PCB Mas production 2023 - proses penyinaran PCB" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023">
+                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" data-i18n-caption="journey.caption.pcb">
                   <img src="./assets/journey-tech-02.jpg" alt="Praktek kerja lapangan PCB Mas production 2023 - penyusunan papan PCB" loading="lazy">
                 </figure>
                 <figure class="album-shape album-photo" data-caption="Arduino mechanism">
                   <img src="./assets/journey-tech-03.jpg" alt="Arduino mechanism - prototipe sensor ultrasonik dan rangkaian LED" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" data-i18n-caption="journey.caption.pcb" aria-hidden="true">
                   <img src="./assets/journey-tech-01.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Praktek kerja lapangan PCB Mas production - 2023" data-i18n-caption="journey.caption.pcb" aria-hidden="true">
                   <img src="./assets/journey-tech-02.jpg" alt="" loading="lazy">
                 </figure>
                 <figure class="album-shape album-photo" data-caption="Arduino mechanism" aria-hidden="true">
@@ -199,7 +199,7 @@
     <li class="journey-item">
       <div class="journey-head">
         <h3>2024 · Gaming Exploration</h3>
-        <button type="button" class="journey-toggle" aria-expanded="false" aria-controls="journey-panel-2">Lihat Album</button>
+        <button type="button" class="journey-toggle" data-i18n="journey.btn_open" aria-expanded="false" aria-controls="journey-panel-2">Lihat Album</button>
       </div>
       <p class="journey-desc" data-i18n="journey.j2.desc">ACE Gaming Blitar: aktivitas gaming, kerja tim, lingkungan industri game.</p>
       <div class="journey-expand" id="journey-panel-2" aria-hidden="true">
@@ -207,28 +207,28 @@
           <div class="journey-library" data-scramble-marquee>
             <div class="marquee-viewport" aria-label="Album dokumentasi Gaming Exploration">
               <div class="marquee-track">
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark">
                   <img src="./assets/journey-gaming-01.jpg" alt="Farming Gold Lost Ark Album 01" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark">
                   <img src="./assets/journey-gaming-02.jpg" alt="Farming Gold Lost Ark Album 02" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark">
                   <img src="./assets/journey-gaming-03.jpg" alt="Farming Gold Lost Ark Album 03" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Aktivitas Gaming - Logging">
+                <figure class="album-shape album-photo" data-caption="Aktivitas Gaming - Logging" data-i18n-caption="journey.caption.gaming">
                   <img src="./assets/journey-gaming-04.jpg" alt="Aktivitas Gaming Logging Lost Ark Album 04" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark" aria-hidden="true">
                   <img src="./assets/journey-gaming-01.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark" aria-hidden="true">
                   <img src="./assets/journey-gaming-02.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Farming Gold - Lost Ark" data-i18n-caption="journey.caption.lostark" aria-hidden="true">
                   <img src="./assets/journey-gaming-03.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Aktivitas Gaming - Logging" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Aktivitas Gaming - Logging" data-i18n-caption="journey.caption.gaming" aria-hidden="true">
                   <img src="./assets/journey-gaming-04.jpg" alt="" loading="lazy">
                 </figure>
               </div>
@@ -243,7 +243,7 @@
     <li class="journey-item">
       <div class="journey-head">
         <h3>2025–2026 · Hospitality Journey</h3>
-        <button type="button" class="journey-toggle" aria-expanded="false" aria-controls="journey-panel-3">Lihat Album</button>
+        <button type="button" class="journey-toggle" data-i18n="journey.btn_open" aria-expanded="false" aria-controls="journey-panel-3">Lihat Album</button>
       </div>
       <p class="journey-desc" data-i18n="journey.j3.desc">Puri Perdana Hotel Blitar dan Horison Arcadia Mangga Dua Jakarta: pelayanan, komunikasi, disiplin, adaptasi.</p>
       <div class="journey-expand" id="journey-panel-3" aria-hidden="true">
@@ -251,34 +251,34 @@
           <div class="journey-library" data-scramble-marquee>
             <div class="marquee-viewport" aria-label="Album dokumentasi Hospitality Journey">
               <div class="marquee-track">
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping">
                   <img src="./assets/journey-hk-1.jpg" alt="Housekeeping Department — Horison Arcadia Mangga Dua Jakarta" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy">
+                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" data-i18n-caption="journey.caption.dreamile">
                   <img src="./assets/journey-dreamile-1.jpg" alt="Dreamile International (Hotel and Business Academy) — Pelatihan Perhotelan & Bisnis" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping">
                   <img src="./assets/journey-hk-2.jpg" alt="Housekeeping Department — Horison Arcadia Mangga Dua Jakarta" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy">
+                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" data-i18n-caption="journey.caption.dreamile">
                   <img src="./assets/journey-dreamile-2.jpg" alt="Dreamile International (Hotel and Business Academy) — Front Office & Hospitality Greeting" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping">
                   <img src="./assets/journey-hk-3.jpg" alt="Housekeeping Department — Horison Arcadia Mangga Dua Jakarta" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping" aria-hidden="true">
                   <img src="./assets/journey-hk-1.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" data-i18n-caption="journey.caption.dreamile" aria-hidden="true">
                   <img src="./assets/journey-dreamile-1.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping" aria-hidden="true">
                   <img src="./assets/journey-hk-2.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Dreamile International · Hotel and Business Academy" data-i18n-caption="journey.caption.dreamile" aria-hidden="true">
                   <img src="./assets/journey-dreamile-2.jpg" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Housekeeping Department · Horison Arcadia Mangga Dua Jakarta" data-i18n-caption="journey.caption.housekeeping" aria-hidden="true">
                   <img src="./assets/journey-hk-3.jpg" alt="" loading="lazy">
                 </figure>
               </div>
@@ -292,8 +292,8 @@
     </li>
     <li class="journey-item">
       <div class="journey-head">
-        <h3>Sekarang · Creative Technology</h3>
-        <button type="button" class="journey-toggle" aria-expanded="false" aria-controls="journey-panel-4">Lihat Album</button>
+        <h3 data-i18n="journey.now">Sekarang · Creative Technology</h3>
+        <button type="button" class="journey-toggle" data-i18n="journey.btn_open" aria-expanded="false" aria-controls="journey-panel-4">Lihat Album</button>
       </div>
       <p class="journey-desc" data-i18n="journey.j4.desc">Seni, desain, coding, AI, game development, dan eksperimen digital.</p>
       <div class="journey-expand" id="journey-panel-4" aria-hidden="true">
@@ -301,22 +301,22 @@
           <div class="journey-library" data-scramble-marquee>
             <div class="marquee-viewport" aria-label="Album dokumentasi Creative Technology">
               <div class="marquee-track">
-                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Pillar">
+                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Pillar" data-i18n-caption="journey.caption.blender.pillar">
                   <img src="./assets/journey-blender-1.png" alt="Blender Asset Model Creation — Pillar" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Gatehouse">
+                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Gatehouse" data-i18n-caption="journey.caption.blender.gatehouse">
                   <img src="./assets/journey-blender-2.png" alt="Blender Asset Model Creation — Gatehouse" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Game Maker — Roblox Studio · Art World Camp">
+                <figure class="album-shape album-photo" data-caption="Game Maker — Roblox Studio · Art World Camp" data-i18n-caption="journey.caption.awc">
                   <img src="./assets/journey-roblox-awc.png" alt="Game Maker — Roblox Studio: Art World Camp" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Pillar" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Pillar" data-i18n-caption="journey.caption.blender.pillar" aria-hidden="true">
                   <img src="./assets/journey-blender-1.png" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Gatehouse" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Blender Asset Model Creation · Gatehouse" data-i18n-caption="journey.caption.blender.gatehouse" aria-hidden="true">
                   <img src="./assets/journey-blender-2.png" alt="" loading="lazy">
                 </figure>
-                <figure class="album-shape album-photo" data-caption="Game Maker — Roblox Studio · Art World Camp" aria-hidden="true">
+                <figure class="album-shape album-photo" data-caption="Game Maker — Roblox Studio · Art World Camp" data-i18n-caption="journey.caption.awc" aria-hidden="true">
                   <img src="./assets/journey-roblox-awc.png" alt="" loading="lazy">
                 </figure>
               </div>
@@ -330,32 +330,32 @@
     </li>
   </ol>
   <div class="cert-section">
-    <h3>Certificate</h3>
+    <h3 data-i18n="journey.certificate">Certificate</h3>
     <div class="journey-library cert-library" data-scramble-marquee>
-      <div class="marquee-viewport cert-viewport" aria-label="Galeri sertifikat">
+      <div class="marquee-viewport cert-viewport" aria-label="Galeri sertifikat" data-i18n-attr="aria-label:a11y.certificate.gallery">
         <div class="marquee-track cert-track">
-          <figure class="cert-card" data-caption="Horison Arcadia Mangga Dua Jakarta - 2026" data-sub="Praktek Kerja Lapangan · Departement Housekeeping">
-            <img src="assets/cert-horison-2026.jpg" alt="Sertifikat Horison Arcadia Mangga Dua Jakarta 2026" loading="lazy">
+          <figure class="cert-card" data-caption="Horison Arcadia Mangga Dua Jakarta - 2026" data-i18n-caption="journey.cert.horison.caption" data-sub="Praktek Kerja Lapangan · Departement Housekeeping" data-i18n-sub="journey.cert.horison.sub">
+            <img src="assets/cert-horison-2026.jpg" alt="Sertifikat Horison Arcadia Mangga Dua Jakarta 2026" data-i18n-attr="alt:journey.cert.horison.alt" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="Hospitality Trends and Career Opportunities - 2025" data-sub="International Seminar · Dreamile International">
-            <img src="assets/cert-hospitality-seminar-2025.jpg" alt="Sertifikat Hospitality Trends and Career Opportunities 2025" loading="lazy">
+          <figure class="cert-card" data-caption="Hospitality Trends and Career Opportunities - 2025" data-i18n-caption="journey.cert.seminar.caption" data-sub="International Seminar · Dreamile International">
+            <img src="assets/cert-hospitality-seminar-2025.jpg" alt="Sertifikat Hospitality Trends and Career Opportunities 2025" data-i18n-attr="alt:journey.cert.seminar.alt" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="Puri Perdana Blitar - 2025" data-sub="Praktik Kerja Industri · Hotel Puri Perdana Blitar">
-            <img src="assets/cert-puri-perdana-2025.jpg" alt="Sertifikat Hotel Puri Perdana Blitar 2025" loading="lazy">
+          <figure class="cert-card" data-caption="Puri Perdana Blitar - 2025" data-i18n-caption="journey.cert.puri.caption" data-sub="Praktik Kerja Industri · Hotel Puri Perdana Blitar" data-i18n-sub="journey.cert.puri.sub">
+            <img src="assets/cert-puri-perdana-2025.jpg" alt="Sertifikat Hotel Puri Perdana Blitar 2025" data-i18n-attr="alt:journey.cert.puri.alt" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="PCB Mas Production Blitar - 2023" data-sub="Praktik Kerja Lapangan · Teknik Elektronika Industri">
-            <img src="assets/cert-pcb-mas-2023.jpg" alt="Sertifikat PCB Mas Production Blitar 2023" loading="lazy">
+          <figure class="cert-card" data-caption="PCB Mas Production Blitar - 2023" data-i18n-caption="journey.cert.pcb.caption" data-sub="Praktik Kerja Lapangan · Teknik Elektronika Industri" data-i18n-sub="journey.cert.pcb.sub">
+            <img src="assets/cert-pcb-mas-2023.jpg" alt="Sertifikat PCB Mas Production Blitar 2023" data-i18n-attr="alt:journey.cert.pcb.alt" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="Horison Arcadia Mangga Dua Jakarta - 2026" data-sub="Praktek Kerja Lapangan · Departement Housekeeping" aria-hidden="true">
+          <figure class="cert-card" data-caption="Horison Arcadia Mangga Dua Jakarta - 2026" data-i18n-caption="journey.cert.horison.caption" data-sub="Praktek Kerja Lapangan · Departement Housekeeping" data-i18n-sub="journey.cert.horison.sub" aria-hidden="true">
             <img src="assets/cert-horison-2026.jpg" alt="" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="Hospitality Trends and Career Opportunities - 2025" data-sub="International Seminar · Dreamile International" aria-hidden="true">
+          <figure class="cert-card" data-caption="Hospitality Trends and Career Opportunities - 2025" data-i18n-caption="journey.cert.seminar.caption" data-sub="International Seminar · Dreamile International" aria-hidden="true">
             <img src="assets/cert-hospitality-seminar-2025.jpg" alt="" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="Puri Perdana Blitar - 2025" data-sub="Praktik Kerja Industri · Hotel Puri Perdana Blitar" aria-hidden="true">
+          <figure class="cert-card" data-caption="Puri Perdana Blitar - 2025" data-i18n-caption="journey.cert.puri.caption" data-sub="Praktik Kerja Industri · Hotel Puri Perdana Blitar" data-i18n-sub="journey.cert.puri.sub" aria-hidden="true">
             <img src="assets/cert-puri-perdana-2025.jpg" alt="" loading="lazy">
           </figure>
-          <figure class="cert-card" data-caption="PCB Mas Production Blitar - 2023" data-sub="Praktik Kerja Lapangan · Teknik Elektronika Industri" aria-hidden="true">
+          <figure class="cert-card" data-caption="PCB Mas Production Blitar - 2023" data-i18n-caption="journey.cert.pcb.caption" data-sub="Praktik Kerja Lapangan · Teknik Elektronika Industri" data-i18n-sub="journey.cert.pcb.sub" aria-hidden="true">
             <img src="assets/cert-pcb-mas-2023.jpg" alt="" loading="lazy">
           </figure>
         </div>
@@ -371,7 +371,7 @@
 <section id="lab"><div class="wrap">
   <p class="eyebrow" data-i18n="lab.eyebrow">06 · Experimental Lab</p><h2 data-i18n="lab.title">Yang sedang dieksplorasi</h2>
   <div class="grid">
-    <article class="card"><span class="tag">Concept / Research</span><h3>AI &amp; automation</h3><p data-i18n="lab.l1.desc">Alur kerja berbantuan AI untuk proses kreatif.</p></article>
+    <article class="card"><span class="tag" data-i18n="lab.concept">Concept / Research</span><h3>AI &amp; automation</h3><p data-i18n="lab.l1.desc">Alur kerja berbantuan AI untuk proses kreatif.</p></article>
     <article class="card"><span class="tag">Concept / Research</span><h3>Creative coding</h3><p data-i18n="lab.l2.desc">Generative art dan visual interaktif.</p></article>
     <article class="card"><span class="tag">Concept / Research</span><h3>Game prototype</h3><p data-i18n="lab.l3.desc">Sistem game dan world building.</p></article>
   </div>
@@ -386,9 +386,9 @@
         <img src="./assets/logo-selfup.png" alt="Logo Self Up" class="produk-logo produk-logo--selfup" loading="lazy">
       </div>
       <div class="produk-body">
-        <span class="produk-tag">Platform Konten</span>
+        <span class="produk-tag" data-i18n="produk.su.tag">Platform Konten</span>
         <h3>Self Up</h3>
-        <p>Growth and healing reflection content.</p>
+        <p data-i18n="produk.su.desc">Growth and healing reflection content.</p>
         <div class="produk-actions">
           <a class="produk-cta produk-cta--gold" href="https://selfup-tau.vercel.app" target="_blank" rel="noopener noreferrer">
             <span data-i18n="produk.su.cta">Kunjungi Self Up</span>
@@ -403,7 +403,7 @@
         <img src="./assets/logo-jack.png" alt="Logo JACK" class="produk-logo produk-logo--jack" loading="lazy">
       </div>
       <div class="produk-body">
-        <span class="produk-tag">Layanan Kreatif &amp; AI</span>
+        <span class="produk-tag" data-i18n="produk.jk.tag">Layanan Kreatif &amp; AI</span>
         <h3>JACK</h3>
         <p data-i18n="produk.jk.desc">Jasa desain, kustomisasi, AI learning.</p>
         <div class="produk-actions">
@@ -423,7 +423,7 @@
     <h2 data-i18n="contact.title">Mari berkolaborasi</h2>
     <p class="contact-sub" data-i18n="contact.sub">Terbuka untuk proyek kreatif, teknologi, dan peluang profesional.</p>
   </div>
-  <div class="contact-grid" role="list" aria-label="Kanal kontak">
+  <div class="contact-grid" role="list" aria-label="Kanal kontak" data-i18n-attr="aria-label:a11y.contact.channels">
     <a class="contact-btn contact-btn--ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" role="listitem">
       <span class="contact-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -459,13 +459,13 @@
 <div id="jackPopover" class="jack-popover" hidden aria-hidden="true">
   <div class="jack-backdrop" data-jack-close="true"></div>
   <div class="jack-dialog" role="dialog" aria-modal="true" aria-labelledby="jackDialogTitle">
-    <button type="button" class="jack-close" data-jack-close="true" aria-label="Tutup">&times;</button>
-    <h3 id="jackDialogTitle" class="sr-only">Daftar Layanan JACXKIY Digital Design</h3>
+    <button type="button" class="jack-close" data-jack-close="true" aria-label="Tutup" data-i18n-attr="aria-label:jack.close">&times;</button>
+    <h3 id="jackDialogTitle" class="sr-only" data-i18n="jack.title">Daftar Layanan JACXKIY Digital Design</h3>
     <div class="jack-poster-wrap">
-      <img src="./assets/jack-services-poster.jpg" alt="Daftar Layanan JACXKIY Digital Design" class="jack-poster">
+      <img src="./assets/jack-services-poster.jpg" alt="Daftar Layanan JACXKIY Digital Design" data-i18n-attr="alt:jack.title" class="jack-poster">
     </div>
     <div class="jack-dialog-actions">
-      <button type="button" class="liquid-hold-btn" id="jackHoldBtn" aria-label="Tahan tombol untuk lanjut ke Contact">
+      <button type="button" class="liquid-hold-btn" id="jackHoldBtn" aria-label="Tahan tombol untuk lanjut ke Contact" data-i18n-attr="aria-label:jack.hold.aria">
         <span class="liquid-fill" aria-hidden="true">
           <svg class="liquid-wave" viewBox="0 0 240 24" preserveAspectRatio="none"><path d="M0,12 C30,2 60,22 90,12 C120,2 150,22 180,12 C210,2 230,18 240,12 L240,24 L0,24 Z"/></svg>
         </span>
