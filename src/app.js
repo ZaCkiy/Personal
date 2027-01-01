@@ -230,8 +230,9 @@
     if (p.hasDescription && p.sections) {
       for (const [k, v] of Object.entries(p.sections)) {
         const sec = el('div', '', 'shared-section');
-        const sectionKey = ({ 'Overview': 'works.overview', 'Store Control Panel': 'works.uiux.store', 'My RA': 'works.uiux.myra', 'Pelhog Music': 'works.uiux.pelhog', 'Self Up': 'works.uiux.selfup', 'All Repo GitHub': 'works.uiux.github', 'BTC Bitcoin Tracker (Statistik Harga)': 'works.uiux.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.uiux.btc.home', 'Art World Camp': 'works.game.awc', 'Bull Cart Tycoon': 'works.game.bct', 'UI & Inventory System': 'works.game.ui', 'Seller & Economy Loop': 'works.game.economy', 'Tools & Development': 'works.game.tools', 'Status': 'works.game.status' })[k];
-        sec.append(el('h3', k), el('p', sectionKey ? t(sectionKey, v) : v));
+        const sectionKey = ({ 'Overview': p.category === 'Game Development' ? 'works.game.overview' : 'works.uiux.overview', 'Store Control Panel': 'works.uiux.store', 'My RA': 'works.uiux.myra', 'Pelhog Music': 'works.uiux.pelhog', 'Self Up': 'works.uiux.selfup', 'All Repo GitHub': 'works.uiux.github', 'BTC Bitcoin Tracker (Statistik Harga)': 'works.uiux.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.uiux.btc.home', 'Art World Camp': 'works.game.awc', 'Bull Cart Tycoon': 'works.game.bct', 'UI & Inventory System': 'works.game.ui', 'Seller & Economy Loop': 'works.game.economy', 'Tools & Development': 'works.game.tools', 'Status': 'works.game.status' })[k];
+        const sectionTitleKey = ({ 'BTC Bitcoin Tracker (Statistik Harga)': 'works.section.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.section.btc.home' })[k];
+        sec.append(el('h3', sectionTitleKey ? t(sectionTitleKey, k) : k), el('p', sectionKey ? t(sectionKey, v) : v));
         body.append(sec);
       }
     } else {
