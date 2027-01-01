@@ -13,7 +13,17 @@ const ASSETS = new Map([
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (2).png", "image/png"]],
   ["/assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", ["assets/Gemini_Generated_Image_37e8dca79b650bb1 (3).png", "image/png"]],
   ["/assets/card-frame.png", ["assets/card-frame.png", "image/png"]],
-  ["/assets/profile-photo.jpg", ["assets/profile-photo.jpg", "image/jpeg"]]
+  ["/assets/profile-photo.jpg", ["assets/profile-photo.jpg", "image/jpeg"]],
+  ["/images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac.jpeg", ["images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac.jpeg", "image/jpeg"]],
+  ["/images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac (1).jpeg", ["images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac (1).jpeg", "image/jpeg"]],
+  ["/images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac (2).jpeg", ["images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac (2).jpeg", "image/jpeg"]],
+  ["/images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428.jpeg", ["images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428.jpeg", "image/jpeg"]],
+  ["/images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428 (1).jpeg", ["images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428 (1).jpeg", "image/jpeg"]],
+  ["/images/present/graphic-design/20211222_193925.jpg", ["images/present/graphic-design/20211222_193925.jpg", "image/jpeg"]],
+  ["/images/present/graphic-design/20220531_122945.jpg", ["images/present/graphic-design/20220531_122945.jpg", "image/jpeg"]],
+  ["/images/present/graphic-design/20220714_170344.png", ["images/present/graphic-design/20220714_170344.png", "image/png"]],
+  ["/images/present/graphic-design/ChatGPT Image Sep 11, 2026, 10_02_47 PM.png", ["images/present/graphic-design/ChatGPT Image Sep 11, 2026, 10_02_47 PM.png", "image/png"]],
+  ["/images/present/graphic-design/Picsart_24-12-14_18-07-23-064.png", ["images/present/graphic-design/Picsart_24-12-14_18-07-23-064.png", "image/png"]],
 ]);
 
 const CACHE_SECONDS = 3600;
