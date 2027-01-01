@@ -1,9 +1,9 @@
-import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=mobile-parallax-additive-500-20261231";
+import { PARALLAX_LAYER_ENTRIES, PARALLAX_OBJECT_LAYOUT } from "./parallax-config.js";
 
 (() => {
   const track = document.querySelector(".parallax-track");
   const viewport = document.querySelector(".sticky-viewport");
-  const stage = document.querySelector(".parallax-stage");
+  const rig = document.querySelector(".island-rig");
   const layers = [...document.querySelectorAll(".layer[data-layer]")];
 
   const configNames = PARALLAX_LAYER_ENTRIES.map(({ name }) => name);
@@ -13,71 +13,71 @@ import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=mobile-parallax-a
   const duplicateNames = foundNames.filter((name, index) => foundNames.indexOf(name) !== index);
   const missingNames = configNames.filter((name) => !foundNames.includes(name));
   const unknownNames = foundNames.filter((name) => !configs.has(name));
-  const invalidScaleNames = PARALLAX_LAYER_ENTRIES
-    .filter(({ scalePx }) => !Number.isFinite(scalePx) || scalePx < 0)
-    .map(({ name }) => name);
 
   if (
     !track ||
     !viewport ||
-    !stage ||
+    !rig ||
     configDuplicates.length ||
     duplicateNames.length ||
     missingNames.length ||
     unknownNames.length ||
-    invalidScaleNames.length ||
     layers.length !== PARALLAX_LAYER_ENTRIES.length
   ) {
     console.error("[parallax] Duplicate or mismatched layer registration", {
       hasTrack: Boolean(track),
       hasViewport: Boolean(viewport),
-      hasStage: Boolean(stage),
+      hasRig: Boolean(rig),
       configDuplicates,
       duplicateNames,
       missingNames,
       unknownNames,
-      invalidScaleNames,
       expectedLayerCount: PARALLAX_LAYER_ENTRIES.length,
       foundLayerCount: layers.length
     });
     return;
   }
 
-  for (const layer of layers) {
-    layer.style.transformOrigin = "top center";
-    if (layer instanceof HTMLImageElement) {
-      layer.style.objectPosition = "center top";
-    }
-  }
-
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const state = { progress: 0, raf: 0 };
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  function getScaleFactor(layer, config) {
-    if (config.scalePx === 0) return 1;
-    const baseWidth = layer.offsetWidth;
-    if (!baseWidth) return 1;
-    return (baseWidth + config.scalePx) / baseWidth;
+  function applyObjectLayout(layer, name, isMobile) {
+    const objCfg = PARALLAX_OBJECT_LAYOUT && PARALLAX_OBJECT_LAYOUT[name];
+    if (!objCfg) return 1;
+    const mode = isMobile ? objCfg.mobile : objCfg.desktop;
+    if (!mode) return 1;
+
+    layer.style.top = mode.top !== null && mode.top !== undefined ? `${mode.top}%` : "auto";
+    layer.style.left = mode.left !== null && mode.left !== undefined ? `${mode.left}%` : "auto";
+    layer.style.bottom = mode.bottom !== null && mode.bottom !== undefined ? `${mode.bottom}%` : "auto";
+    layer.style.right = mode.right !== null && mode.right !== undefined ? `${mode.right}%` : "auto";
+    return typeof mode.scale === "number" ? mode.scale : 1;
   }
 
   function paint() {
     state.raf = 0;
-    const stageHeight = stage.clientHeight;
-    if (!stageHeight) return;
-
     const viewportHeight = viewport.clientHeight || window.innerHeight;
+    const rigHeight = rig.clientHeight || viewportHeight;
+    if (!viewportHeight) return;
+
     const availableTrack = Math.max(1, track.offsetHeight - viewportHeight);
     state.progress = clamp(-track.getBoundingClientRect().top / availableTrack, 0, 1);
 
+    const isMobile = window.innerWidth <= 900;
+    const rigTravelBase = isMobile
+      ? Math.max(rigHeight, viewportHeight * 0.62)
+      : Math.max(rigHeight, viewportHeight * 0.85);
+
     for (const layer of layers) {
-      const config = configs.get(layer.dataset.layer);
-      const deltaY = prefersReducedMotion.matches
-        ? 0
-        : stageHeight * state.progress * config.speed;
-      const scale = getScaleFactor(layer, config);
-      layer.style.transform =
-        `translate3d(0, ${deltaY.toFixed(2)}px, 0) scale(${scale.toFixed(6)})`;
+      const name = layer.dataset.layer;
+      const config = configs.get(name);
+      const scale = applyObjectLayout(layer, name, isMobile);
+      const base = config.group === "bg" ? viewportHeight : rigTravelBase;
+      const deltaY = prefersReducedMotion.matches ? 0 : base * state.progress * config.speed;
+      layer.style.transform = scale !== 1
+        ? `translate3d(0, ${deltaY.toFixed(2)}px, 0) scale(${scale})`
+        : `translate3d(0, ${deltaY.toFixed(2)}px, 0)`;
     }
   }
 
@@ -92,7 +92,8 @@ import { PARALLAX_LAYER_ENTRIES } from "./parallax-config.js?v=mobile-parallax-a
 
   if (typeof ResizeObserver !== "undefined") {
     const observer = new ResizeObserver(schedulePaint);
-    observer.observe(stage);
+    observer.observe(viewport);
+    observer.observe(rig);
     observer.observe(track);
   }
 

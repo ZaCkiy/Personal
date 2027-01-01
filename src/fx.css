@@ -34,8 +34,7 @@ body .btn:hover::before{transform:translateX(120%)}
 body .card{transition:transform .3s,box-shadow .3s,border-color .3s}
 body .card:hover,body button.card:focus-visible{transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px);box-shadow:0 16px 40px rgba(114,38,255,.3);border-color:#f042ff}
 body .card:active{transform:scale(.98)}
-body .nav nav a:not(.btn){background:linear-gradient(#87f5f5,#87f5f5) left bottom/0 2px no-repeat;transition:background-size .25s}
-body .nav nav a:not(.btn):hover{text-decoration:none;background-size:100% 2px}
+/* underline disabled for tap-pill-glide nav */
 body #karya,body #lab{isolation:isolate}
 body #karya::before,body #lab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(2px 2px at 20px 30px,#87f5f5,transparent),radial-gradient(2px 2px at 110px 140px,#f042ff,transparent),radial-gradient(1px 1px at 190px 80px,#ffe5f1,transparent);background-size:220px 200px;animation:twinkle 4s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.15}to{opacity:.6}}
