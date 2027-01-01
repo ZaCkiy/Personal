@@ -5,7 +5,6 @@ The Worker is named `personal`. Cloudflare Workers Builds runs `npx wrangler dep
 - `wrangler.toml` declares the Worker and points Static Assets to the repository root.
 - `index.html`, `src/styles.css`, `src/parallax.js`, and the five images in `assets/` are served as public static files.
 - `.assetsignore` excludes documentation and deployment-only files from the public asset manifest.
-- The composite reference image `assets/Gemini_Generated_Image_171b03ab56cce3b8.png` is excluded from the website asset manifest. It remains a composition reference only.
 - `src/worker.js` remains available as a fallback for requests that do not match static assets.
 
 To deploy manually from the repository root:

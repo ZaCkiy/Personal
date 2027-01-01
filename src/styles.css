@@ -350,6 +350,12 @@ body { overscroll-behavior-x: none; }
   100% { transform: translate3d(0, 0, 0) scale(1); }
 }
 
+/* Desktop: latar sedikit diturunkan */
+@media (min-width: 901px) {
+  .sky { top: -7%; }
+  .clouds { top: -3%; }
+}
+
 @media (max-width: 900px) {
   .parallax-track {
     height: 195vh;
