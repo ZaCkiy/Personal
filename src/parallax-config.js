@@ -51,7 +51,7 @@ export const PARALLAX_OBJECT_LAYOUT = {
   island: {
     desktop: {
       scale: 1,       // Ubah ukuran pulau di Desktop
-      top: 35,         // Posisi ATAS (%) di Desktop
+      top: 38,         // Posisi ATAS (%) di Desktop
       left: 0,        // Posisi KIRI (%) di Desktop
       bottom: null, // Posisi BAWAH (%) di Desktop
       right: null     // Posisi KANAN (%) di Desktop
