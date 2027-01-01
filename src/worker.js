@@ -47,7 +47,7 @@ export default {
 
     const asset = ASSETS.get(path);
     const relativePath = path.startsWith("/") ? path.slice(1) : path;
-    if (!relativePath || relativePath.split("/").some((segment) => segment === ".." || segment.startsWith("."))) {
+    if ((!relativePath && !asset) || relativePath.split("/").some((segment) => segment === ".." || segment.startsWith("."))) {
       return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
