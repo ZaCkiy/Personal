@@ -1,0 +1,25 @@
+name: tidy-upload
+on:
+  push:
+    branches: ['File-dari-.zip-updates']
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p assets src docs
+          for f in *.png *.jpg *.jpeg; do git mv -f "$f" "assets/$f"; done
+          for f in *.js *.css; do git mv -f "$f" "src/$f"; done
+          for f in DEPLOYMENT.md REVISION-GUIDE.md; do if [ -f "$f" ]; then git mv -f "$f" "docs/$f"; fi; done
+          git checkout origin/main -- README.md
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -am "Move uploaded files into assets, src and docs"
+          git push
