@@ -46,26 +46,39 @@ export default {
     }
 
     const asset = ASSETS.get(path);
-    if (!asset) return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    const relativePath = path.replace(/^\\/+/, "");
+    if (!relativePath || relativePath.split("/").some((segment) => segment === ".." || segment.startsWith("."))) {
+      return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    }
 
-    const [filePath, contentType] = asset;
-    const upstreamUrl = new URL(filePath.split("/").map(encodeURIComponent).join("/"), UPSTREAM_BASE);
+    const candidates = asset ? [asset[0]] : [relativePath, `public/${relativePath}`];
 
     try {
-      const upstream = await fetch(upstreamUrl, {
-        method: "GET",
-        cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS }
-      });
-
-      if (!upstream.ok) {
-        return new Response("Asset unavailable", {
-          status: 502,
-          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+      let upstream = null;
+      for (const candidate of candidates) {
+        const upstreamUrl = new URL(candidate.split("/").map(encodeURIComponent).join("/"), UPSTREAM_BASE);
+        const response = await fetch(upstreamUrl, {
+          method: "GET",
+          cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS }
         });
+        if (response.ok) {
+          upstream = response;
+          break;
+        }
+        if (response.status !== 404) {
+          return new Response("Asset unavailable", {
+            status: 502,
+            headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+          });
+        }
+      }
+
+      if (!upstream) {
+        return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
       }
 
       const headers = new Headers(upstream.headers);
-      headers.set("Content-Type", contentType);
+      if (asset) headers.set("Content-Type", asset[1]);
       headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
       headers.set("X-Content-Type-Options", "nosniff");
       headers.set("Cross-Origin-Resource-Policy", "same-origin");
