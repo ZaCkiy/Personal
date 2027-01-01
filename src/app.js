@@ -69,6 +69,22 @@
     { src: './assets/game-bull-inventory.jpg', alt: 'Panel Inventory dan set ikon Bull Cart Tycoon' }
   ];
 
+  const AI_IMAGES = [
+    { src: './images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac.jpeg', alt: 'Struktur kubus kristal yang merepresentasikan komputasi dan geometri digital' },
+    { src: './images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac%20(1).jpeg', alt: 'Pulau fantasi terapung dengan jalur cahaya dan elemen teknologi' },
+    { src: './images/present/ai-technology/Gemini_Generated_Image_3cdd8839645b1eac%20(2).jpeg', alt: 'Antarmuka visualisasi gelombang dan data digital' },
+    { src: './images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428.jpeg', alt: 'Eksplorasi bentuk material transparan dan struktur generatif' },
+    { src: './images/present/ai-technology/Gemini_Generated_Image_a47a0e920fe08428%20(1).jpeg', alt: 'Jaringan node dan alur koneksi dalam visualisasi kecerdasan buatan' }
+  ];
+
+  const DESIGN_IMAGES = [
+    { src: './images/present/graphic-design/20211222_193925.jpg', alt: 'Logo dan identitas visual Kusumo Budoyo' },
+    { src: './images/present/graphic-design/20220531_122945.jpg', alt: 'Eksplorasi tipografi dan desain identitas visual' },
+    { src: './images/present/graphic-design/20220714_170344.png', alt: 'Desain logo dan komposisi grafis digital' },
+    { src: './images/present/graphic-design/ChatGPT%20Image%20Sep%2011,%202026,%2010_02_47%20PM.png', alt: 'Eksplorasi lettering dan identitas visual San Village' },
+    { src: './images/present/graphic-design/Picsart_24-12-14_18-07-23-064.png', alt: 'Eksplorasi logo gaming dan visual branding' }
+  ];
+
   const projects = [
     {
       title: 'UI/UX & Web',
@@ -105,12 +121,32 @@
     {
       title: 'AI & Technology',
       category: 'AI & Technology',
-      hasDescription: false
+      hasDescription: true,
+      gallery: AI_IMAGES,
+      galleryLayout: 'uiux-bento--five',
+      sections: {
+        'Overview': 'Eksplorasi visual berbasis AI yang menghubungkan teknologi, geometri, data, dan imajinasi digital.',
+        'Conceptual Geometry': 'Eksperimen bentuk kubus kristal sebagai representasi struktur komputasi, ruang, dan kemungkinan desain generatif.',
+        'Floating Worlds': 'Penggabungan dunia fantasi, arsitektur, dan elemen teknologi dalam komposisi pulau terapung.',
+        'Data Visualization': 'Eksplorasi antarmuka futuristik melalui gelombang, pola sinyal, dan visualisasi data.',
+        'Generative Materials': 'Eksperimen material transparan, refleksi warna, dan bentuk organik untuk mengeksplorasi estetika digital.',
+        'Neural Networks': 'Representasi jaringan node dan koneksi sebagai interpretasi visual tentang sistem AI dan pemrosesan informasi.'
+      }
     },
     {
       title: 'Graphic & Visual Design',
       category: 'Graphic & Visual Design',
-      hasDescription: false
+      hasDescription: true,
+      gallery: DESIGN_IMAGES,
+      galleryLayout: 'uiux-bento--five',
+      sections: {
+        'Overview': 'Kumpulan eksplorasi desain grafis dan identitas visual, dari logo komunitas hingga kebutuhan branding digital.',
+        'Kusumo Budoyo': 'Eksplorasi identitas komunitas dengan pendekatan ornamen budaya, tipografi dekoratif, dan karakter visual yang kuat.',
+        'Typography & Composition': 'Eksperimen lettering, hierarki tipografi, dan komposisi untuk membangun karakter desain yang mudah dikenali.',
+        'Logo Exploration': 'Pengembangan simbol dan bentuk logo melalui perpaduan ilustrasi, bentuk geometris, dan pengolahan visual digital.',
+        'San Village': 'Eksplorasi identitas visual bertema komunitas dan gaming dengan fokus pada lettering serta karakter grafis.',
+        'Gaming Visual Identity': 'Eksperimen logo gaming dengan kontras warna, bentuk ekspresif, dan elemen visual bertema fantasi.'
+      }
     },
     {
       title: 'Experimental Projects',
@@ -230,7 +266,7 @@
     if (p.hasDescription && p.sections) {
       for (const [k, v] of Object.entries(p.sections)) {
         const sec = el('div', '', 'shared-section');
-        const sectionKey = ({ 'Overview': p.category === 'Game Development' ? 'works.game.overview' : 'works.uiux.overview', 'Store Control Panel': 'works.uiux.store', 'My RA': 'works.uiux.myra', 'Pelhog Music': 'works.uiux.pelhog', 'Self Up': 'works.uiux.selfup', 'All Repo GitHub': 'works.uiux.github', 'BTC Bitcoin Tracker (Statistik Harga)': 'works.uiux.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.uiux.btc.home', 'Art World Camp': 'works.game.awc', 'Bull Cart Tycoon': 'works.game.bct', 'UI & Inventory System': 'works.game.ui', 'Seller & Economy Loop': 'works.game.economy', 'Tools & Development': 'works.game.tools', 'Status': 'works.game.status' })[k];
+        const sectionKey = ({ 'Overview': p.category === 'Game Development' ? 'works.game.overview' : 'works.uiux.overview', 'Store Control Panel': 'works.uiux.store', 'My RA': 'works.uiux.myra', 'Pelhog Music': 'works.uiux.pelhog', 'Self Up': 'works.uiux.selfup', 'All Repo GitHub': 'works.uiux.github', 'BTC Bitcoin Tracker (Statistik Harga)': 'works.uiux.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.uiux.btc.home', 'Art World Camp': 'works.game.awc', 'Bull Cart Tycoon': 'works.game.bct', 'UI & Inventory System': 'works.game.ui', 'Seller & Economy Loop': 'works.game.economy', 'Tools & Development': 'works.game.tools', 'Status': 'works.game.status', 'Conceptual Geometry': 'works.ai.geometry', 'Floating Worlds': 'works.ai.worlds', 'Data Visualization': 'works.ai.data', 'Generative Materials': 'works.ai.materials', 'Neural Networks': 'works.ai.networks', 'Kusumo Budoyo': 'works.design.kusumo', 'Typography & Composition': 'works.design.typography', 'Logo Exploration': 'works.design.logo', 'San Village': 'works.design.sanvillage', 'Gaming Visual Identity': 'works.design.gaming' })[k];
         const sectionTitleKey = ({ 'BTC Bitcoin Tracker (Statistik Harga)': 'works.section.btc.stats', 'BTC Bitcoin Tracker (Beranda)': 'works.section.btc.home' })[k];
         sec.append(el('h3', sectionTitleKey ? t(sectionTitleKey, k) : k), el('p', sectionKey ? t(sectionKey, v) : v));
         body.append(sec);
