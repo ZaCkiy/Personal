@@ -1,0 +1,19 @@
+name: patch-scale
+on:
+  push:
+    branches: ['fix/parallax-desktop-lower']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sed -i '/\.island-rig { width: min(200svh, 135vw)/d; s|ukuran pulau mengikuti tinggi layar agar pohon tidak terpotong; latar ikut diturunkan|latar sedikit diturunkan|; s|Desktop: ukuran latar|Desktop: latar|' src/styles.css
+          sed -i 's/top: 42.6,/top: 66.1,/; s/top: 11.5,/top: 35,/; s/top: 34.3,/top: 57.8,/' src/parallax-config.js
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -am "Keep original scale, lower position only"
+          git push
